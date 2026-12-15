@@ -1,0 +1,193 @@
+recipe,train,split,test,model,acc,says_background_species
+paper,normal,random,full,resnet18,0.8094742321707444,
+paper,normal,random,full,alexnet,0.8677771993753254,
+paper,normal,random,full,googlenet,0.7209786569495055,
+paper,normal,random,full,vgg16,0.8365434669442998,
+paper,normal,random,full,vgg19,0.8204060385216033,
+paper,normal,random,full,vote of five,0.8849557522123894,
+paper,normal,blocks of 20,full,resnet18,0.7355543987506507,
+paper,normal,blocks of 20,full,alexnet,0.8006246746486205,
+paper,normal,blocks of 20,full,googlenet,0.6777719937532535,
+paper,normal,blocks of 20,full,vgg16,0.7719937532535138,
+paper,normal,blocks of 20,full,vgg19,0.7605413846954711,
+paper,normal,blocks of 20,full,vote of five,0.8178032274856846,
+paper,normal,blocks of 20,same0,resnet18,0.6965122332118688,
+paper,normal,blocks of 20,same0,alexnet,0.7017178552837064,
+paper,normal,blocks of 20,same0,googlenet,0.631441957313899,
+paper,normal,blocks of 20,same0,vgg16,0.69390942217595,
+paper,normal,blocks of 20,same0,vgg19,0.6491410723581468,
+paper,normal,blocks of 20,same0,vote of five,0.7464862051015096,
+paper,normal,blocks of 20,same1,resnet18,0.6881832378969287,
+paper,normal,blocks of 20,same1,alexnet,0.7058823529411765,
+paper,normal,blocks of 20,same1,googlenet,0.6387298282144717,
+paper,normal,blocks of 20,same1,vgg16,0.6933888599687663,
+paper,normal,blocks of 20,same1,vgg19,0.6538261322228006,
+paper,normal,blocks of 20,same1,vote of five,0.7615825091098386,
+paper,normal,blocks of 20,same2,resnet18,0.691827173347215,
+paper,normal,blocks of 20,same2,alexnet,0.69390942217595,
+paper,normal,blocks of 20,same2,googlenet,0.6319625195210827,
+paper,normal,blocks of 20,same2,vgg16,0.7058823529411765,
+paper,normal,blocks of 20,same2,vgg19,0.659552316501822,
+paper,normal,blocks of 20,same2,vote of five,0.754294638209266,
+paper,normal,blocks of 20,other0,resnet18,0.4403956272774597,0.1655387818844352
+paper,normal,blocks of 20,other0,alexnet,0.40291514836022907,0.20041644976574702
+paper,normal,blocks of 20,other0,googlenet,0.46017699115044247,0.1369078604893285
+paper,normal,blocks of 20,other0,vgg16,0.4737116085372202,0.14107235814679855
+paper,normal,blocks of 20,other0,vgg19,0.42529932326913067,0.14471629359708485
+paper,normal,blocks of 20,other0,vote of five,0.49557522123893805,0.1592920353982301
+paper,normal,blocks of 20,other1,resnet18,0.44299843831337843,0.16241540864133264
+paper,normal,blocks of 20,other1,alexnet,0.3846954711087975,0.21967725143154607
+paper,normal,blocks of 20,other1,googlenet,0.4466423737636648,0.137948984903696
+paper,normal,blocks of 20,other1,vgg16,0.4659031754294638,0.15304528891202498
+paper,normal,blocks of 20,other1,vgg19,0.4273815720978657,0.14523685580426862
+paper,normal,blocks of 20,other1,vote of five,0.48204060385216035,0.16605934409161896
+paper,normal,blocks of 20,other2,resnet18,0.42894325871941696,0.16397709526288393
+paper,normal,blocks of 20,other2,alexnet,0.4122852680895367,0.19885476314419573
+paper,normal,blocks of 20,other2,googlenet,0.45809474232170744,0.137948984903696
+paper,normal,blocks of 20,other2,vgg16,0.48932847475273294,0.14211348256116607
+paper,normal,blocks of 20,other2,vgg19,0.4398750650702759,0.14575741801145237
+paper,normal,blocks of 20,other2,vote of five,0.5018219677251432,0.15512753774076002
+paper,normal,blocks of 40,full,resnet18,0.6996356064549714,
+paper,normal,blocks of 40,full,alexnet,0.7501301405517959,
+paper,normal,blocks of 40,full,googlenet,0.6382092660072879,
+paper,normal,blocks of 40,full,vgg16,0.7303487766788131,
+paper,normal,blocks of 40,full,vgg19,0.7136907860489329,
+paper,normal,blocks of 40,full,vote of five,0.7782404997397189,
+paper,random backgrounds,blocks of 20,full,resnet18,0.7298282144716294,
+paper,random backgrounds,blocks of 20,full,alexnet,0.7600208224882874,
+paper,random backgrounds,blocks of 20,full,googlenet,0.6574700676730869,
+paper,random backgrounds,blocks of 20,full,vgg16,0.7626236335242061,
+paper,random backgrounds,blocks of 20,full,vgg19,0.7522123893805309,
+paper,random backgrounds,blocks of 20,full,vote of five,0.8016657990629881,
+paper,random backgrounds,blocks of 20,same0,resnet18,0.7043206663196252,
+paper,random backgrounds,blocks of 20,same0,alexnet,0.6970327954190526,
+paper,random backgrounds,blocks of 20,same0,googlenet,0.6220718375845914,
+paper,random backgrounds,blocks of 20,same0,vgg16,0.7157730348776679,
+paper,random backgrounds,blocks of 20,same0,vgg19,0.6892243623112962,
+paper,random backgrounds,blocks of 20,same0,vote of five,0.7652264445601249,
+paper,random backgrounds,blocks of 20,same1,resnet18,0.6996356064549714,
+paper,random backgrounds,blocks of 20,same1,alexnet,0.7095262883914628,
+paper,random backgrounds,blocks of 20,same1,googlenet,0.6267568974492452,
+paper,random backgrounds,blocks of 20,same1,vgg16,0.717855283706403,
+paper,random backgrounds,blocks of 20,same1,vgg19,0.69390942217595,
+paper,random backgrounds,blocks of 20,same1,vote of five,0.7709526288391463,
+paper,random backgrounds,blocks of 20,same2,resnet18,0.7058823529411765,
+paper,random backgrounds,blocks of 20,same2,alexnet,0.6933888599687663,
+paper,random backgrounds,blocks of 20,same2,googlenet,0.6231129619989588,
+paper,random backgrounds,blocks of 20,same2,vgg16,0.7147319104633003,
+paper,random backgrounds,blocks of 20,same2,vgg19,0.6887038001041125,
+paper,random backgrounds,blocks of 20,same2,vote of five,0.7605413846954711,
+paper,random backgrounds,blocks of 20,other0,resnet18,0.5226444560124935,0.1317022384174909
+paper,random backgrounds,blocks of 20,other0,alexnet,0.5288912024986986,0.12077043206663196
+paper,random backgrounds,blocks of 20,other0,googlenet,0.49453409682457056,0.1166059344091619
+paper,random backgrounds,blocks of 20,other0,vgg16,0.5741801145236856,0.09786569495054659
+paper,random backgrounds,blocks of 20,other0,vgg19,0.5393024466423738,0.10879750130140552
+paper,random backgrounds,blocks of 20,other0,vote of five,0.6059344091618949,0.11035918792295679
+paper,random backgrounds,blocks of 20,other1,resnet18,0.5018219677251432,0.12701717855283706
+paper,random backgrounds,blocks of 20,other1,alexnet,0.5200416449765747,0.11868818323789693
+paper,random backgrounds,blocks of 20,other1,googlenet,0.48256116605934407,0.10359187922956793
+paper,random backgrounds,blocks of 20,other1,vgg16,0.5700156168662155,0.09370119729307652
+paper,random backgrounds,blocks of 20,other1,vgg19,0.53461738677772,0.10255075481520042
+paper,random backgrounds,blocks of 20,other1,vote of five,0.5908381051535658,0.10307131702238417
+paper,random backgrounds,blocks of 20,other2,resnet18,0.4950546590317543,0.13586673607496097
+paper,random backgrounds,blocks of 20,other2,alexnet,0.5304528891202499,0.11140031233732431
+paper,random backgrounds,blocks of 20,other2,googlenet,0.491410723581468,0.11035918792295679
+paper,random backgrounds,blocks of 20,other2,vgg16,0.566892243623113,0.09682457053617907
+paper,random backgrounds,blocks of 20,other2,vgg19,0.5372201978136387,0.10046850598646538
+paper,random backgrounds,blocks of 20,other2,vote of five,0.5976054138469548,0.10307131702238417
+lr,normal,random,full,resnet18,0.9047371160853722,
+lr,normal,random,full,alexnet,0.8844351900052057,
+lr,normal,random,full,googlenet,0.911504424778761,
+lr,normal,random,full,vgg16,0.8912024986985945,
+lr,normal,random,full,vgg19,0.8844351900052057,
+lr,normal,random,full,vote of five,0.9474232170744404,
+lr,normal,blocks of 20,full,resnet18,0.8443519000520562,
+lr,normal,blocks of 20,full,alexnet,0.8115564809994794,
+lr,normal,blocks of 20,full,googlenet,0.8438313378448724,
+lr,normal,blocks of 20,full,vgg16,0.8224882873503384,
+lr,normal,blocks of 20,full,vgg19,0.816762103071317,
+lr,normal,blocks of 20,full,vote of five,0.8823529411764706,
+lr,normal,blocks of 20,same0,resnet18,0.7782404997397189,
+lr,normal,blocks of 20,same0,alexnet,0.7053617907339927,
+lr,normal,blocks of 20,same0,googlenet,0.7496095783446122,
+lr,normal,blocks of 20,same0,vgg16,0.7267048412285269,
+lr,normal,blocks of 20,same0,vgg19,0.7006767308693389,
+lr,normal,blocks of 20,same0,vote of five,0.8157209786569495,
+lr,normal,blocks of 20,same1,resnet18,0.7850078084331078,
+lr,normal,blocks of 20,same1,alexnet,0.7053617907339927,
+lr,normal,blocks of 20,same1,googlenet,0.7574180114523685,
+lr,normal,blocks of 20,same1,vgg16,0.7105674128058302,
+lr,normal,blocks of 20,same1,vgg19,0.7142113482561167,
+lr,normal,blocks of 20,same1,vote of five,0.8183237896928683,
+lr,normal,blocks of 20,same2,resnet18,0.7850078084331078,
+lr,normal,blocks of 20,same2,alexnet,0.7053617907339927,
+lr,normal,blocks of 20,same2,googlenet,0.7548152004164498,
+lr,normal,blocks of 20,same2,vgg16,0.7261842790213431,
+lr,normal,blocks of 20,same2,vgg19,0.7188964081207704,
+lr,normal,blocks of 20,same2,vote of five,0.8152004164497657,
+lr,normal,blocks of 20,other0,resnet18,0.49817803227485685,0.18011452368558042
+lr,normal,blocks of 20,other0,alexnet,0.37896928682977615,0.22280062467464862
+lr,normal,blocks of 20,other0,googlenet,0.48672566371681414,0.15356585111920876
+lr,normal,blocks of 20,other0,vgg16,0.48932847475273294,0.14471629359708485
+lr,normal,blocks of 20,other0,vgg19,0.4659031754294638,0.14107235814679855
+lr,normal,blocks of 20,other0,vote of five,0.5356585111920874,0.1592920353982301
+lr,normal,blocks of 20,other1,resnet18,0.4997397188964081,0.168141592920354
+lr,normal,blocks of 20,other1,alexnet,0.38157209786569496,0.22540343571056742
+lr,normal,blocks of 20,other1,googlenet,0.48256116605934407,0.15304528891202498
+lr,normal,blocks of 20,other1,vgg16,0.47579385736595525,0.15460697553357627
+lr,normal,blocks of 20,other1,vgg19,0.47319104633003645,0.14367516918271733
+lr,normal,blocks of 20,other1,vote of five,0.5242061426340447,0.16345653305570015
+lr,normal,blocks of 20,other2,resnet18,0.5018219677251432,0.17230609057782406
+lr,normal,blocks of 20,other2,alexnet,0.3831337844872462,0.22384174908901613
+lr,normal,blocks of 20,other2,googlenet,0.4773555439875065,0.15825091098386257
+lr,normal,blocks of 20,other2,vgg16,0.4841228526808954,0.15096304008328995
+lr,normal,blocks of 20,other2,vgg19,0.4747527329515877,0.15096304008328995
+lr,normal,blocks of 20,other2,vote of five,0.5382613222280063,0.17022384174908903
+lr,normal,blocks of 40,full,resnet18,0.8110359187922956,
+lr,normal,blocks of 40,full,alexnet,0.7631441957313899,
+lr,normal,blocks of 40,full,googlenet,0.7959396147839667,
+lr,normal,blocks of 40,full,vgg16,0.784487246225924,
+lr,normal,blocks of 40,full,vgg19,0.7595002602811036,
+lr,normal,blocks of 40,full,vote of five,0.8479958355023425,
+lr,random backgrounds,blocks of 20,full,resnet18,0.8105153565851119,
+lr,random backgrounds,blocks of 20,full,alexnet,0.7636647579385737,
+lr,random backgrounds,blocks of 20,full,googlenet,0.8042686100989068,
+lr,random backgrounds,blocks of 20,full,vgg16,0.7902134305049453,
+lr,random backgrounds,blocks of 20,full,vgg19,0.7719937532535138,
+lr,random backgrounds,blocks of 20,full,vote of five,0.8682977615825092,
+lr,random backgrounds,blocks of 20,same0,resnet18,0.7704320666319625,
+lr,random backgrounds,blocks of 20,same0,alexnet,0.6782925559604372,
+lr,random backgrounds,blocks of 20,same0,googlenet,0.7600208224882874,
+lr,random backgrounds,blocks of 20,same0,vgg16,0.7459656428943259,
+lr,random backgrounds,blocks of 20,same0,vgg19,0.6991150442477876,
+lr,random backgrounds,blocks of 20,same0,vote of five,0.8235294117647058,
+lr,random backgrounds,blocks of 20,same1,resnet18,0.7771993753253513,
+lr,random backgrounds,blocks of 20,same1,alexnet,0.69390942217595,
+lr,random backgrounds,blocks of 20,same1,googlenet,0.7589796980739199,
+lr,random backgrounds,blocks of 20,same1,vgg16,0.7287870900572618,
+lr,random backgrounds,blocks of 20,same1,vgg19,0.6959916710046851,
+lr,random backgrounds,blocks of 20,same1,vote of five,0.8235294117647058,
+lr,random backgrounds,blocks of 20,same2,resnet18,0.7766788131181677,
+lr,random backgrounds,blocks of 20,same2,alexnet,0.6798542425819886,
+lr,random backgrounds,blocks of 20,same2,googlenet,0.7626236335242061,
+lr,random backgrounds,blocks of 20,same2,vgg16,0.7360749609578344,
+lr,random backgrounds,blocks of 20,same2,vgg19,0.7121290994273816,
+lr,random backgrounds,blocks of 20,same2,vote of five,0.8302967204580948,
+lr,random backgrounds,blocks of 20,other0,resnet18,0.6845393024466424,0.06663196251952108
+lr,random backgrounds,blocks of 20,other0,alexnet,0.6074960957834461,0.07287870900572618
+lr,random backgrounds,blocks of 20,other0,googlenet,0.7126496616345653,0.04997397188964081
+lr,random backgrounds,blocks of 20,other0,vgg16,0.672566371681416,0.055179593961478396
+lr,random backgrounds,blocks of 20,other0,vgg19,0.6304008328995315,0.06559083810515356
+lr,random backgrounds,blocks of 20,other0,vote of five,0.7568974492451848,0.04997397188964081
+lr,random backgrounds,blocks of 20,other1,resnet18,0.6819364914107235,0.06402915148360229
+lr,random backgrounds,blocks of 20,other1,alexnet,0.5882352941176471,0.07964601769911504
+lr,random backgrounds,blocks of 20,other1,googlenet,0.6985944820406038,0.05309734513274336
+lr,random backgrounds,blocks of 20,other1,vgg16,0.6782925559604372,0.0676730869338886
+lr,random backgrounds,blocks of 20,other1,vgg19,0.6418532014575742,0.062467464862051014
+lr,random backgrounds,blocks of 20,other1,vote of five,0.7553357626236336,0.04685059864653826
+lr,random backgrounds,blocks of 20,other2,resnet18,0.6907860489328475,0.06559083810515356
+lr,random backgrounds,blocks of 20,other2,alexnet,0.5851119208745446,0.0739198334200937
+lr,random backgrounds,blocks of 20,other2,googlenet,0.6959916710046851,0.06559083810515356
+lr,random backgrounds,blocks of 20,other2,vgg16,0.6559083810515357,0.06559083810515356
+lr,random backgrounds,blocks of 20,other2,vgg19,0.648620510150963,0.06923477355543987
+lr,random backgrounds,blocks of 20,other2,vote of five,0.756376887038001,0.05674128058302967

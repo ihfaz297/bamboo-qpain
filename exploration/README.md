@@ -22,6 +22,42 @@ Backgrounds come from the same fold as the photo, so no test background is seen 
 Limits:
 - Backgrounds often contain more bamboo, probably the same species, so "background" is not purely location.
 - Masks come from a depth model and were only checked by eye (`results/stem_masks_sample.png`).
-- One frozen backbone and one random draw of backgrounds.
+- One frozen backbone and one random draw of backgrounds here; the next two sections use five networks and three draws.
 
-Scripts: `cue_probe.py`, `stem_masks.py` (run first), `background_test.py`.
+# Five-CNN voting baseline
+
+The method of Sawarkar et al. (Appl. Sci. 2024, 14, 1023) on BambooBD: AlexNet, VGG16, ResNet18, VGG19 and GoogLeNet with
+frozen ImageNet weights, a retrained last layer, and majority voting. All numbers are accuracy of the five-network vote.
+
+| Last layer | Random split | Blocks of 20 | Blocks of 40 | Same-species background | Other-species background | Other-species background, trained with random backgrounds |
+|---|---|---|---|---|---|---|
+| Paper's settings | 88.5% | 81.8% | 77.8% | 75.4% | 49.3% | 59.8% |
+| Logistic regression | 94.7% | 88.2% | 84.8% | 81.6% | 53.3% | 75.6% |
+
+- Voting beats ResNet18 alone by 3.8 points with logistic regression (95% CI 1.9 to 5.7; blocks of 20).
+- With logistic regression, random minus blocks of 20 is 6.5 points (3.8 to 9.9), and same- minus other-species background is 28.4 (24.7 to 32.2).
+- Background tests use the blocks-of-20 folds and average three random draws of backgrounds.
+- The paper doesn't state its optimiser; SGD with momentum 0.9 is assumed. Its learning rate falls 100-fold every 3 epochs.
+- This tests the method on a different dataset. It does not show how much the paper's own 92.8% would change.
+
+# Quantum layer on swapped backgrounds
+
+ResNet18 features, 5 folds x 3 seeds, three draws of backgrounds. Mean accuracy.
+
+| Training | Tested on | q_ry | c_twin | c_dense | none | q_zz |
+|---|---|---|---|---|---|---|
+| Normal | Full photo | 70.2 | 70.9 | 70.8 | 73.9 | 29.2 |
+| Normal | Same-species background | 61.9 | 63.7 | 63.3 | 65.8 | 26.7 |
+| Normal | Other-species background | 39.2 | 40.0 | 40.0 | 41.6 | 21.0 |
+| Random backgrounds | Full photo | 69.8 | 69.1 | 68.0 | 70.2 | 28.6 |
+| Random backgrounds | Same-species background | 65.4 | 66.2 | 64.0 | 65.9 | 27.5 |
+| Random backgrounds | Other-species background | 53.1 | 52.0 | 51.6 | 53.3 | 22.1 |
+
+- RY and its classical twin are within 2 points everywhere, and every 95% interval for accuracy includes 0.
+- RY's drop from same- to other-species background is 1.9 points smaller than the twin's after random-background training
+  (0.3 to 3.6), but not clearly smaller after normal training (1.0, -0.3 to 2.5). It is one of many comparisons, and having
+  no middle layer shows a similar 1.5 points, so it is not evidence of a quantum benefit.
+
+Intervals resample whole photo groups. They do not cover retraining on other data.
+
+Scripts: `cue_probe.py`, `stem_masks.py` (run first), `background_test.py`, `multi_features.py`, `quantum_swap.py`, `voting_test.py`.
