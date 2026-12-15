@@ -1,0 +1,6 @@
+Bamboo Grids */
+*.npy
+*.pt
+__pycache__/
+.pytest_cache/
+.venv/
