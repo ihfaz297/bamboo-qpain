@@ -84,7 +84,7 @@ def main():
         a.grid(alpha=.3); a.legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(OUT / "figures.png", dpi=200)
-    print((OUT / "summary.md").read_text(encoding="utf-8"))
+    print("wrote", OUT / "summary.md")
 
 
 if __name__ == "__main__":

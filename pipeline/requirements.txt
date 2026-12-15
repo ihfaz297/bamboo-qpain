@@ -4,7 +4,7 @@ torchvision
 qiskit==2.6.3
 qiskit-machine-learning==0.9.1
 qiskit-aer==0.18.4
-scikit-learn
+scikit-learn>=1.10
 pandas
 matplotlib
 pillow

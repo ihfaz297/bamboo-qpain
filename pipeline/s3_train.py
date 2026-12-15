@@ -14,7 +14,7 @@ from sklearn.preprocessing import StandardScaler
 from common import *
 from models import Net
 
-EPOCHS, BATCH, LR, WD = 60, 64, 1e-2, 1e-4     # same for every model, not tuned per model
+EPOCHS, BATCH, LR, WD = 150, 64, 1e-2, 1e-4     # same for every model, not tuned per model
 KINDS = ["q_zz", "q_ry", "c_twin", "c_dense", "none"]
 SEEDS = [0, 1, 2]
 _data = None
@@ -81,7 +81,7 @@ def probe():
     for name, col in [("random", "fold_random"), ("blocks of 10", "fold10"), ("blocks of 20", "fold20"), ("blocks of 40", "fold40")]:
         for f in range(N_FOLDS):
             te = (df[col] == f).to_numpy()
-            m = make_pipeline(StandardScaler(), LogisticRegression(C=.01, max_iter=2000)).fit(X[~te, 0], y[~te])
+            m = make_pipeline(StandardScaler(), LogisticRegression(alpha=100, max_iter=2000)).fit(X[~te, 0], y[~te])
             p = m.predict(X[te, 0])
             rows.append(dict(split=name, fold=f, acc=accuracy_score(y[te], p), f1=f1_score(y[te], p, average="macro")))
     r = pd.DataFrame(rows)
