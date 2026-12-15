@@ -9,3 +9,6 @@ pandas
 matplotlib
 pillow
 pytest
+# exploration/ only
+transformers
+opencv-python-headless

@@ -1,0 +1,96 @@
+train,test,fold,acc,says_background_species
+full photo,full photo,0,0.8621553884711779,0.015037593984962405
+full photo,stem only,0,0.5263157894736842,
+full photo,background only,0,0.5639097744360902,
+full photo,"background only, stem filled in",0,0.49624060150375937,
+full photo,outline only,0,0.12781954887218044,
+full photo,stem on same-species background,0,0.7894736842105263,
+full photo,stem on other-species background,0,0.45864661654135336,0.20802005012531327
+full photo,full photo,1,0.8923884514435696,0.015748031496062992
+full photo,stem only,1,0.6141732283464567,
+full photo,background only,1,0.5380577427821522,
+full photo,"background only, stem filled in",1,0.4645669291338583,
+full photo,outline only,1,0.18110236220472442,
+full photo,stem on same-species background,1,0.8031496062992126,
+full photo,stem on other-species background,1,0.48031496062992124,0.18635170603674542
+full photo,full photo,2,0.8328912466843501,0.01856763925729443
+full photo,stem only,2,0.6312997347480106,
+full photo,background only,2,0.41114058355437666,
+full photo,"background only, stem filled in",2,0.4323607427055703,
+full photo,outline only,2,0.16445623342175067,
+full photo,stem on same-species background,2,0.7745358090185677,
+full photo,stem on other-species background,2,0.5119363395225465,0.1724137931034483
+full photo,full photo,3,0.8473684210526315,0.018421052631578946
+full photo,stem only,3,0.6236842105263158,
+full photo,background only,3,0.4868421052631579,
+full photo,"background only, stem filled in",3,0.5105263157894737,
+full photo,outline only,3,0.1631578947368421,
+full photo,stem on same-species background,3,0.8184210526315789,
+full photo,stem on other-species background,3,0.5157894736842106,0.18947368421052632
+full photo,full photo,4,0.7864583333333334,0.028645833333333332
+full photo,stem only,4,0.6067708333333334,
+full photo,background only,4,0.3723958333333333,
+full photo,"background only, stem filled in",4,0.3723958333333333,
+full photo,outline only,4,0.1796875,
+full photo,stem on same-species background,4,0.7057291666666666,
+full photo,stem on other-species background,4,0.5260416666666666,0.14322916666666666
+stem only,stem only,0,0.8245614035087719,
+stem only,stem on other-species background,0,0.5588972431077694,0.07268170426065163
+stem only,stem only,1,0.8241469816272966,
+stem only,stem on other-species background,1,0.5301837270341208,0.05774278215223097
+stem only,stem only,2,0.7824933687002652,
+stem only,stem on other-species background,2,0.5464190981432361,0.0636604774535809
+stem only,stem only,3,0.7657894736842106,
+stem only,stem on other-species background,3,0.5131578947368421,0.08157894736842106
+stem only,stem only,4,0.7239583333333334,
+stem only,stem on other-species background,4,0.546875,0.1015625
+background only,background only,0,0.7568922305764411,
+background only,background only,1,0.8083989501312336,
+background only,background only,2,0.6816976127320955,
+background only,background only,3,0.7473684210526316,
+background only,background only,4,0.6276041666666666,
+"background only, stem filled in","background only, stem filled in",0,0.7293233082706767,
+"background only, stem filled in","background only, stem filled in",1,0.7690288713910761,
+"background only, stem filled in","background only, stem filled in",2,0.6896551724137931,
+"background only, stem filled in","background only, stem filled in",3,0.7552631578947369,
+"background only, stem filled in","background only, stem filled in",4,0.6302083333333334,
+outline only,outline only,0,0.506265664160401,
+outline only,outline only,1,0.4435695538057743,
+outline only,outline only,2,0.5358090185676393,
+outline only,outline only,3,0.4868421052631579,
+outline only,outline only,4,0.4713541666666667,
+full photo + random backgrounds,full photo,0,0.8546365914786967,0.012531328320802004
+full photo + random backgrounds,stem only,0,0.7167919799498746,
+full photo + random backgrounds,background only,0,0.41353383458646614,
+full photo + random backgrounds,"background only, stem filled in",0,0.3082706766917293,
+full photo + random backgrounds,outline only,0,0.24060150375939848,
+full photo + random backgrounds,stem on same-species background,0,0.7844611528822055,
+full photo + random backgrounds,stem on other-species background,0,0.6917293233082706,0.042606516290726815
+full photo + random backgrounds,full photo,1,0.8608923884514436,0.01837270341207349
+full photo + random backgrounds,stem only,1,0.7979002624671916,
+full photo + random backgrounds,background only,1,0.28608923884514437,
+full photo + random backgrounds,"background only, stem filled in",1,0.28608923884514437,
+full photo + random backgrounds,outline only,1,0.11548556430446194,
+full photo + random backgrounds,stem on same-species background,1,0.8162729658792651,
+full photo + random backgrounds,stem on other-species background,1,0.7139107611548556,0.05249343832020997
+full photo + random backgrounds,full photo,2,0.7798408488063661,0.010610079575596816
+full photo + random backgrounds,stem only,2,0.7347480106100795,
+full photo + random backgrounds,background only,2,0.22281167108753316,
+full photo + random backgrounds,"background only, stem filled in",2,0.20689655172413793,
+full photo + random backgrounds,outline only,2,0.14058355437665782,
+full photo + random backgrounds,stem on same-species background,2,0.7559681697612732,
+full photo + random backgrounds,stem on other-species background,2,0.7029177718832891,0.05570291777188329
+full photo + random backgrounds,full photo,3,0.8105263157894737,0.015789473684210527
+full photo + random backgrounds,stem only,3,0.7447368421052631,
+full photo + random backgrounds,background only,3,0.3105263157894737,
+full photo + random backgrounds,"background only, stem filled in",3,0.2578947368421053,
+full photo + random backgrounds,outline only,3,0.18157894736842106,
+full photo + random backgrounds,stem on same-species background,3,0.7894736842105263,
+full photo + random backgrounds,stem on other-species background,3,0.6894736842105263,0.07368421052631578
+full photo + random backgrounds,full photo,4,0.7447916666666666,0.044270833333333336
+full photo + random backgrounds,stem only,4,0.6510416666666666,
+full photo + random backgrounds,background only,4,0.328125,
+full photo + random backgrounds,"background only, stem filled in",4,0.23177083333333334,
+full photo + random backgrounds,outline only,4,0.1484375,
+full photo + random backgrounds,stem on same-species background,4,0.7057291666666666,
+full photo + random backgrounds,stem on other-species background,4,0.625,0.109375

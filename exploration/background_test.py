@@ -26,7 +26,7 @@ N_RAND = 3
 def donors(df, rng, rule):
     out = np.empty(len(df), int)
     for i, (f, y) in enumerate(zip(df.fold, df.label)):
-        ok = (df.fold == f).to_numpy()
+        ok = (df.fold == f).to_numpy(copy=True)
         if rule == "same":
             ok &= (df.label == y).to_numpy()
             ok[i] = False
