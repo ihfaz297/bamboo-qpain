@@ -48,14 +48,15 @@ def tensor(a):
 def augment(x, rng):
     """Rotation up to 15 degrees, crop of 60-100% of the area, flip and brightness, different for every photo."""
     n = len(x)
-    u = lambda lo, hi: torch.from_numpy(rng.uniform(lo, hi, n)).float()
+    u = lambda lo, hi: torch.from_numpy(rng.uniform(lo, hi, n)).float().to(x.device)
+    M, S = MEAN.to(x.device), STD.to(x.device)
     t, s = u(-15, 15) * torch.pi / 180, u(.6, 1).sqrt()
     f = torch.where(u(0, 1) < .5, -1., 1.)
     A = torch.stack([torch.stack([s * t.cos() * f, -s * t.sin(), u(-1, 1) * (1 - s)], 1),
                      torch.stack([s * t.sin() * f, s * t.cos(), u(-1, 1) * (1 - s)], 1)], 1)
     x = F.grid_sample(x, F.affine_grid(A, x.shape, align_corners=False), padding_mode="reflection", align_corners=False)
     b = u(.7, 1.3).view(-1, 1, 1, 1)
-    return (x * STD + MEAN).mul(b).clamp(0, 1).sub(MEAN).div(STD)
+    return (x * S + M).mul(b).clamp(0, 1).sub(M).div(S)
 
 
 def train(arm, fold, df, I, max_steps=None):
