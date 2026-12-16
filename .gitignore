@@ -2,3 +2,10 @@ Bamboo Grids */
 __pycache__/
 .pytest_cache/
 .venv/
+
+# never commit keys
+*kaggle*key*
+kaggle.json
+access_token
+.env
+*.docx
