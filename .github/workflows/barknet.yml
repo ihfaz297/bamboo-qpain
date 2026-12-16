@@ -1,0 +1,26 @@
+name: barknet split test
+on:
+  workflow_dispatch:
+  push:
+    paths: [exploration/barknet_split.py, exploration/get_barknet.py, .github/workflows/barknet.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install "scikit-learn>=1.10" pandas numpy pillow opencv-python-headless
+      - run: python exploration/get_barknet.py
+      - run: python exploration/barknet_split.py
+      - name: Save the result to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/barknet_split.csv
+          git diff --cached --quiet || git commit -m "Add BarkNet split result"
+          git pull --rebase origin main && git push
