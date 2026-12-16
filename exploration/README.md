@@ -62,3 +62,30 @@ ResNet18 features, 5 folds x 3 seeds, three draws of backgrounds. Mean accuracy.
 Intervals resample whole photo groups. They do not cover retraining on other data.
 
 Scripts: `cue_probe.py`, `stem_masks.py` (run first), `background_test.py`, `multi_features.py`, `quantum_swap.py`, `voting_test.py`.
+
+# Fine-tuned five CNNs (Kaggle GPU)
+
+All of each network fine-tuned, 15 epochs, 5 grouped folds x 3 seeds (`kaggle/finetune_gpu.py`, summarised by
+`kaggle/summarise.py`). Mean accuracy over seeds; the vote of five is taken per seed.
+
+| Training / tested on | ResNet18 | AlexNet | GoogLeNet | VGG16 | VGG19 | Vote of five |
+|---|---|---|---|---|---|---|
+| Normal / full photo | 92.2 | 88.2 | 90.4 | 92.3 | 92.6 | 93.9 |
+| Normal / same-species background | 89.0 | 81.6 | 83.5 | 89.9 | 88.5 | 91.4 |
+| Normal / other-species background | 63.4 | 47.4 | 59.6 | 65.8 | 65.9 | 67.6 |
+| Random backgrounds / full photo | 91.0 | 87.0 | 89.3 | 90.7 | 90.8 | 93.2 |
+| Random backgrounds / other-species background | 87.3 | 78.2 | 83.7 | 87.1 | 87.9 | 89.3 |
+| Stem only (region of interest) | 89.1 | 84.5 | 87.4 | 89.3 | 89.5 | 91.1 |
+| Random split / full photo | 97.3 | 95.7 | 96.2 | 97.1 | 97.5 | 98.2 |
+
+- Fine-tuning does not remove the leak: a random split still scores 4.4 to 7.4 points higher, and every 95% interval
+  excludes 0 (vote of five: 4.4, 2.3 to 6.9).
+- Nor the background shortcut: on other-species backgrounds the vote falls 23.9 points (20.9 to 26.8), and networks
+  name the background's species 14 to 22% of the time.
+- Training with random backgrounds recovers most of it (vote +21.8 on other-species backgrounds, 18.8 to 24.8) and costs
+  0.7 points on normal photos (-1.6 to 0.1).
+- The stem alone is 2.8 points below the full photo (vote, -4.3 to -1.5), so the background carries real but
+  partly spurious information.
+
+Full numbers: `results/finetune_gpu.csv`, `results/finetune_gpu_differences.csv`; predictions in
+`results/finetune_gpu_predictions.npz`.

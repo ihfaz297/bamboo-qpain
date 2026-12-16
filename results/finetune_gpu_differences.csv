@@ -1,0 +1,43 @@
+model,a,b,points,low,high
+resnet18,random / full,normal / full,5.14,2.95,7.76
+resnet18,normal / same,normal / other,25.62,22.68,28.39
+resnet18,backgrounds / other,normal / other,23.86,20.79,26.91
+resnet18,backgrounds / full,normal / full,-1.16,-2.33,-0.05
+resnet18,roi / roi,normal / full,-3.16,-5.2,-1.38
+resnet18,roi / roi,backgrounds / full,-2.0,-3.64,-0.59
+resnet18,roi / roi,backgrounds / other,1.8,0.54,3.0
+alexnet,random / full,normal / full,7.44,4.24,11.67
+alexnet,normal / same,normal / other,34.25,31.34,37.02
+alexnet,backgrounds / other,normal / other,30.8,28.17,33.43
+alexnet,backgrounds / full,normal / full,-1.27,-3.04,0.71
+alexnet,roi / roi,normal / full,-3.71,-5.62,-1.88
+alexnet,roi / roi,backgrounds / full,-2.45,-4.0,-1.02
+alexnet,roi / roi,backgrounds / other,6.34,4.87,7.82
+googlenet,random / full,normal / full,5.85,3.34,9.0
+googlenet,normal / same,normal / other,23.92,21.0,27.0
+googlenet,backgrounds / other,normal / other,24.11,20.26,28.28
+googlenet,backgrounds / full,normal / full,-1.02,-2.08,0.05
+googlenet,roi / roi,normal / full,-3.02,-4.69,-1.46
+googlenet,roi / roi,backgrounds / full,-2.0,-3.42,-0.64
+googlenet,roi / roi,backgrounds / other,3.68,2.45,4.98
+vgg16,random / full,normal / full,4.75,2.4,7.77
+vgg16,normal / same,normal / other,24.05,20.96,27.18
+vgg16,backgrounds / other,normal / other,21.23,18.01,24.45
+vgg16,backgrounds / full,normal / full,-1.65,-2.9,-0.42
+vgg16,roi / roi,normal / full,-2.97,-4.58,-1.45
+vgg16,roi / roi,backgrounds / full,-1.32,-2.46,-0.26
+vgg16,roi / roi,backgrounds / other,2.28,1.25,3.31
+vgg19,random / full,normal / full,4.86,2.94,7.01
+vgg19,normal / same,normal / other,22.63,19.54,25.67
+vgg19,backgrounds / other,normal / other,21.99,18.57,25.44
+vgg19,backgrounds / full,normal / full,-1.8,-3.01,-0.7
+vgg19,roi / roi,normal / full,-3.11,-4.52,-1.77
+vgg19,roi / roi,backgrounds / full,-1.3,-2.83,0.02
+vgg19,roi / roi,backgrounds / other,1.68,0.7,2.74
+vote of five,random / full,normal / full,4.37,2.29,6.86
+vote of five,normal / same,normal / other,23.87,20.88,26.78
+vote of five,backgrounds / other,normal / other,21.77,18.75,24.84
+vote of five,backgrounds / full,normal / full,-0.69,-1.6,0.11
+vote of five,roi / roi,normal / full,-2.81,-4.27,-1.47
+vote of five,roi / roi,backgrounds / full,-2.12,-3.52,-0.87
+vote of five,roi / roi,backgrounds / other,1.72,0.86,2.62
