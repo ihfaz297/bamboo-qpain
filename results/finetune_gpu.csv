@@ -1,49 +1,49 @@
 model,arm,test,acc,seed_sd,says_background_species
-resnet18,normal,full,92.21,0.58,
-resnet18,normal,same,89.01,0.57,
-resnet18,normal,other,63.39,0.82,16.33
-resnet18,backgrounds,full,91.05,0.19,
-resnet18,backgrounds,same,90.33,0.15,
-resnet18,backgrounds,other,87.25,0.24,2.51
-resnet18,roi,roi,89.05,0.06,
-resnet18,random,full,97.35,0.13,
-alexnet,normal,full,88.24,0.55,
-alexnet,normal,same,81.63,0.63,
-alexnet,normal,other,47.38,0.57,21.61
-alexnet,backgrounds,full,86.97,0.2,
-alexnet,backgrounds,same,83.9,0.22,
-alexnet,backgrounds,other,78.18,0.32,4.19
-alexnet,roi,roi,84.52,0.09,
-alexnet,random,full,95.68,0.17,
-googlenet,normal,full,90.37,0.28,
-googlenet,normal,same,83.48,0.23,
-googlenet,normal,other,59.56,0.36,14.22
-googlenet,backgrounds,full,89.35,0.47,
-googlenet,backgrounds,same,87.34,0.72,
-googlenet,backgrounds,other,83.67,0.94,3.15
-googlenet,roi,roi,87.35,0.56,
-googlenet,random,full,96.22,0.27,
-vgg16,normal,full,92.31,0.28,
-vgg16,normal,same,89.88,0.2,
-vgg16,normal,other,65.83,0.62,14.19
-vgg16,backgrounds,full,90.66,0.25,
-vgg16,backgrounds,same,89.43,0.2,
-vgg16,backgrounds,other,87.06,0.3,2.46
-vgg16,roi,roi,89.35,0.45,
-vgg16,random,full,97.07,0.27,
-vgg19,normal,full,92.64,0.38,
-vgg19,normal,same,88.5,0.74,
-vgg19,normal,other,65.86,0.59,14.48
-vgg19,backgrounds,full,90.84,0.34,
-vgg19,backgrounds,same,89.84,0.56,
-vgg19,backgrounds,other,87.85,0.42,2.17
-vgg19,roi,roi,89.54,0.11,
-vgg19,random,full,97.5,0.3,
-vote of five,normal,full,93.87,0.13,
-vote of five,normal,same,91.45,0.33,
-vote of five,normal,other,67.57,0.36,15.36
-vote of five,backgrounds,full,93.18,0.38,
-vote of five,backgrounds,same,91.9,0.43,
-vote of five,backgrounds,other,89.35,0.42,2.13
-vote of five,roi,roi,91.06,0.28,
-vote of five,random,full,98.25,0.14,
+resnet18,normal,full,92.209,0.577,
+resnet18,normal,same,89.01,0.575,
+resnet18,normal,other,63.387,0.821,16.328
+resnet18,backgrounds,full,91.046,0.195,
+resnet18,backgrounds,same,90.335,0.148,
+resnet18,backgrounds,other,87.252,0.244,2.51
+resnet18,roi,roi,89.051,0.065,
+resnet18,random,full,97.345,0.128,
+alexnet,normal,full,88.235,0.553,
+alexnet,normal,same,81.63,0.629,
+alexnet,normal,other,47.383,0.572,21.615
+alexnet,backgrounds,full,86.969,0.196,
+alexnet,backgrounds,same,83.897,0.223,
+alexnet,backgrounds,other,78.183,0.318,4.188
+alexnet,roi,roi,84.522,0.088,
+alexnet,random,full,95.679,0.17,
+googlenet,normal,full,90.37,0.279,
+googlenet,normal,same,83.481,0.228,
+googlenet,normal,other,59.558,0.364,14.223
+googlenet,backgrounds,full,89.346,0.466,
+googlenet,backgrounds,same,87.339,0.717,
+googlenet,backgrounds,other,83.672,0.94,3.147
+googlenet,roi,roi,87.35,0.557,
+googlenet,random,full,96.217,0.273,
+vgg16,normal,full,92.313,0.283,
+vgg16,normal,same,89.884,0.202,
+vgg16,normal,other,65.834,0.616,14.188
+vgg16,backgrounds,full,90.665,0.249,
+vgg16,backgrounds,same,89.427,0.204,
+vgg16,backgrounds,other,87.061,0.296,2.464
+vgg16,roi,roi,89.346,0.454,
+vgg16,random,full,97.067,0.273,
+vgg19,normal,full,92.643,0.383,
+vgg19,normal,same,88.496,0.744,
+vgg19,normal,other,65.863,0.59,14.483
+vgg19,backgrounds,full,90.838,0.337,
+vgg19,backgrounds,same,89.843,0.559,
+vgg19,backgrounds,other,87.854,0.415,2.169
+vgg19,roi,roi,89.537,0.112,
+vgg19,random,full,97.501,0.298,
+vote of five,normal,full,93.875,0.13,
+vote of five,normal,same,91.445,0.329,
+vote of five,normal,other,67.575,0.364,15.362
+vote of five,backgrounds,full,93.181,0.378,
+vote of five,backgrounds,same,91.902,0.432,
+vote of five,backgrounds,other,89.346,0.425,2.129
+vote of five,roi,roi,91.064,0.283,
+vote of five,random,full,98.247,0.137,

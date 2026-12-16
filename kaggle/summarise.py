@@ -64,9 +64,9 @@ def main():
             lo, hi = 100 * ci(x, g)
             diffs.append(dict(model=model, a=" / ".join(a), b=" / ".join(b), points=100 * x.mean(), low=lo, high=hi))
     r = pd.DataFrame(rows).groupby(["model", "arm", "test"], sort=False).mean().reset_index()
-    r.round(2).to_csv(OUT / "finetune_gpu.csv", index=False)
+    r.round(3).to_csv(OUT / "finetune_gpu.csv", index=False)
     dd = pd.DataFrame(diffs)
-    dd.round(2).to_csv(OUT / "finetune_gpu_differences.csv", index=False)
+    dd.round(3).to_csv(OUT / "finetune_gpu_differences.csv", index=False)
     r["where"] = r.arm + " / " + r.test
     print(r.pivot(index="where", columns="model", values="acc").loc[r["where"].unique(), list(labels)].round(1).to_string())
     print()

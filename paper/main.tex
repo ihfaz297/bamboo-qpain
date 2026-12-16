@@ -152,6 +152,20 @@ on features from a ResNet18 fine-tuned per fold and seed on the inner training p
 validation nor the test photos are seen by the network.
 
 \section{Results}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_results.pdf}
+\caption{Main results. (a) Fully fine-tuned networks on BambooBD under each test; gray: the five single networks,
+blue: their vote (value shown). A random split overstates accuracy, and moving the stem onto another species'
+background costs 24 points unless the networks are trained with random backgrounds. (b) Accuracy of the five middle
+layers on frozen and on fine-tuned ResNet18 features (mean of five folds and three seeds); parameter counts in
+brackets. On fine-tuned features the $R_Y$ circuit matches, but does not exceed, its classical twin.}
+\label{fig:results}
+\end{figure*}
+
+Fig.~\ref{fig:results} summarises the main findings; Tables~\ref{tab:split}--\ref{tab:q} give the full numbers with
+intervals.
+
 \subsection{Random splits inflate accuracy}
 Table~\ref{tab:split} shows that accuracy falls steadily as groups grow. With frozen ResNet18 features, a random split
 scores 6.7 points above runs of 20. Full fine-tuning does not remove the gap: for every network a random split scores
