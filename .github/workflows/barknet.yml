@@ -8,14 +8,25 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - run: pip install "scikit-learn>=1.10" pandas numpy pillow opencv-python-headless
+      # finished species are kept between runs, so a rerun only downloads what is missing
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/bamboo-qpain/barknet
+          key: barknet-${{ hashFiles('exploration/get_barknet.py') }}-${{ github.run_id }}
+          restore-keys: barknet-${{ hashFiles('exploration/get_barknet.py') }}-
       - run: python exploration/get_barknet.py
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/bamboo-qpain/barknet
+          key: barknet-${{ hashFiles('exploration/get_barknet.py') }}-${{ github.run_id }}
       - run: python exploration/barknet_split.py
       - name: Save the result to the repo
         run: |

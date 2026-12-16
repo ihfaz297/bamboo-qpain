@@ -42,6 +42,20 @@ def sample(zpath, sp):
     print(sp, len(trees), "trees,", sum(map(len, trees.values())), "photos,", n, "kept", flush=True)
 
 
+def download(url, zpath):
+    """Download to zpath and return its md5 in Zenodo's "md5:..." form; a dropped connection counts as a mismatch."""
+    md5 = hashlib.md5()
+    try:
+        with urllib.request.urlopen(url, timeout=120) as r, open(zpath, "wb") as o:
+            while b := r.read(1 << 20):
+                md5.update(b)
+                o.write(b)
+    except OSError as e:
+        print("download interrupted:", e, flush=True)
+        return None
+    return "md5:" + md5.hexdigest()
+
+
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     with urllib.request.urlopen("https://zenodo.org/api/records/11508014", timeout=60) as r:
@@ -49,13 +63,13 @@ def main():
     for sp in SPECIES:
         if (DEST / sp).exists():
             continue
-        f, zpath, md5 = files[f"{sp}.zip"], DEST / f"{sp}.zip", hashlib.md5()
-        with urllib.request.urlopen(f["links"]["self"], timeout=120) as r, open(zpath, "wb") as o:
-            while b := r.read(1 << 20):
-                md5.update(b)
-                o.write(b)
-        if "md5:" + md5.hexdigest() != f["checksum"]:
-            raise SystemExit(f"{sp}: checksum does not match")
+        f, zpath = files[f"{sp}.zip"], DEST / f"{sp}.zip"
+        for attempt in range(1, 4):
+            if download(f["links"]["self"], zpath) == f["checksum"]:
+                break
+            print(f"{sp}: checksum does not match (attempt {attempt})", flush=True)
+        else:
+            raise SystemExit(f"{sp}: checksum does not match after 3 attempts")
         sample(zpath, sp)
         zpath.unlink()
     print("done")
