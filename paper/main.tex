@@ -227,8 +227,7 @@ without a middle layer (76.5\%). On swapped backgrounds, $R_Y$ and the twin are 
 \caption{Middle layers on ResNet18 features: accuracy (\%), mean $\pm$ SD over folds, three seeds.}
 \label{tab:q}
 \centering
-\small
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
 \toprule
 Middle layer & Params & Frozen & Fine-tuned \\
@@ -239,7 +238,8 @@ c\_twin (2$\times$2 blocks) & 18 & 71.9 $\pm$ 3.7 & 84.1 $\pm$ 8.3 \\
 c\_dense (6$\times$6) & 42 & 71.3 $\pm$ 6.1 & 84.9 $\pm$ 8.4 \\
 none & 0 & 73.6 $\pm$ 4.2 & 85.0 $\pm$ 9.0 \\
 \midrule
-q\_ry $-$ c\_twin (95\% CI) & & $-2.8$ ($-5.3$, $-0.4$) & $-0.1$ ($-1.6$, $1.4$) \\
+q\_ry $-$ c\_twin & & $-2.8$ & $-0.1$ \\
+\quad 95\% CI & & [$-5.3$, $-0.4$] & [$-1.6$, 1.4] \\
 \bottomrule
 \end{tabular}
 \end{table}
