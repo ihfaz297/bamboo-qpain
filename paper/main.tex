@@ -272,8 +272,12 @@ while the ZZ circuits fall from 30.3\% to 24.4\%. The shallow circuit is therefo
 noiseless accuracy is already below the classical alternatives.
 
 \section{Discussion and Limitations}
-Reported accuracies on BambooBD should be read with the split in mind: a random split adds roughly five points even for
-fully fine-tuned networks, and some of what remains is recognition of the growing site rather than the plant. Grouped
+Because the comparison holds the networks, training recipe and seeds fixed and changes only which photos are held
+out, the gap between random and grouped splits cannot be explained by better or worse training: it measures how much
+easier the test becomes when near-copies of test photos are in the training set. For these networks a random split
+adds roughly five points even after full fine-tuning, and some of the remaining accuracy is recognition of the growing
+site rather than the plant. Our grouped accuracies are not an upper bound; stronger models or training may well exceed
+them. They are, however, the comparable reference, and future results on BambooBD should state the split used. Grouped
 folds and random-background training are cheap and should be the default. The quantum layer did not outperform its classical twin in any
 setting we tested; it fell behind on frozen features and matched it on fine-tuned ones. We read this as a careful null
 result rather than evidence against quantum models in general,
