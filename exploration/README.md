@@ -20,6 +20,7 @@ Stems pasted onto other photos' backgrounds:
 Backgrounds come from the same fold as the photo, so no test background is seen in training.
 
 Limits:
+- All BambooBD photos come from one site (BFRI, Chittagong), so nothing here tests a new place.
 - Backgrounds often contain more bamboo, probably the same species, so "background" is not purely location.
 - Masks come from a depth model and were only checked by eye (`results/stem_masks_sample.png`).
 - One frozen backbone and one random draw of backgrounds here; the next two sections use five networks and three draws.
