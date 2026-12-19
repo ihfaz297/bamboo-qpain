@@ -66,8 +66,12 @@ low-data runs, a circuit-size sweep and noisy simulation in Qiskit Aer.
 \section{Related Work}
 \textit{Bamboo classification.} Sawarkar et al.~\cite{sawarkar2024} combine AlexNet~\cite{krizhevsky2012},
 VGG16, VGG19~\cite{simonyan2015}, ResNet18~\cite{he2016} and GoogLeNet~\cite{szegedy2015} by majority voting for ten
-commercial species. We reuse these five networks and the voting rule, on a different dataset. To our knowledge no
-evaluation of BambooBD has been published.
+commercial species, reporting 92.8\% for the vote. We reuse these five networks and the voting rule, on a different
+dataset. Joshi and Bagade~\cite{joshi2025} classify four species at the nursery stage from 800 leaf photos; DenseNet121,
+VGG16, VGG19 and MobileNetV2 reach 76.7--84.2\%, rising to 83.4--96.4\% after the images are augmented to 4,000. In
+their pipeline (Algorithm~1 of~\cite{joshi2025}) augmentation is applied before the train--test split, so
+augmented versions of one photo can appear on both sides; Section~V shows how much near-copies across the split can
+raise accuracy. To our knowledge no evaluation of BambooBD has been published.
 
 \textit{Leakage and shortcuts.} Kapoor and Narayanan~\cite{kapoor2023} survey leakage across machine-learning-based
 science, including non-independence between training and test data. Shortcut learning~\cite{geirhos2020} and the
