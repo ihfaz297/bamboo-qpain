@@ -1,0 +1,33 @@
+model,a,b,points,low,high
+densenet121,random / full,normal / full,4.737,2.508,7.356
+densenet121,normal / same,normal / other,20.753,18.181,23.388
+densenet121,backgrounds / other,normal / other,21.898,18.677,25.266
+densenet121,backgrounds / full,normal / full,-0.174,-1.018,0.704
+efficientnet_b0,random / full,normal / full,5.067,3.054,7.346
+efficientnet_b0,normal / same,normal / other,35.358,32.421,38.297
+efficientnet_b0,backgrounds / other,normal / other,36.705,33.172,40.376
+efficientnet_b0,backgrounds / full,normal / full,-0.642,-2.327,0.998
+inception_v3,random / full,normal / full,5.986,3.649,8.841
+inception_v3,normal / same,normal / other,18.445,16.059,21.001
+inception_v3,backgrounds / other,normal / other,18.856,15.951,22.071
+inception_v3,backgrounds / full,normal / full,-1.527,-2.685,-0.43
+mobilenet_v2,random / full,normal / full,5.171,3.083,7.649
+mobilenet_v2,normal / same,normal / other,28.359,25.166,31.363
+mobilenet_v2,backgrounds / other,normal / other,26.635,22.95,30.245
+mobilenet_v2,backgrounds / full,normal / full,-1.267,-2.918,0.111
+convnext_tiny,random / full,normal / full,4.529,2.405,7.005
+convnext_tiny,normal / same,normal / other,31.037,27.495,34.602
+convnext_tiny,backgrounds / other,normal / other,30.262,26.552,33.855
+convnext_tiny,backgrounds / full,normal / full,-0.295,-1.259,0.607
+dinov3_vits16,random / full,normal / full,4.13,1.875,6.987
+dinov3_vits16,normal / same,normal / other,41.223,37.196,45.088
+dinov3_vits16,backgrounds / other,normal / other,39.632,35.325,43.721
+dinov3_vits16,backgrounds / full,normal / full,-2.152,-3.431,-0.991
+vote of six,random / full,normal / full,3.644,1.651,6.029
+vote of six,normal / same,normal / other,26.352,23.201,29.473
+vote of six,backgrounds / other,normal / other,24.276,21.089,27.503
+vote of six,backgrounds / full,normal / full,-0.816,-1.7,0.018
+vote of eleven,random / full,normal / full,3.679,1.715,6.036
+vote of eleven,normal / same,normal / other,24.854,21.725,27.942
+vote of eleven,backgrounds / other,normal / other,22.737,19.569,25.928
+vote of eleven,backgrounds / full,normal / full,-0.677,-1.561,0.088

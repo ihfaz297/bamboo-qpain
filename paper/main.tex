@@ -23,12 +23,12 @@ with a Fair Quantum--Classical Comparison}
 Image classifiers for plant species are often evaluated with random train--test splits of photo collections in which
 neighbouring photos show the same plant. We study BambooBD, a new dataset of 1,960 photos of nine bamboo species from
 Bangladesh, and ask how much of the accuracy that standard models reach is real. After removing 39 exact duplicates we
-group photos of the same scene and evaluate with grouped five-fold cross-validation. Five fully fine-tuned CNNs
-reach 88--93\% (93.9\% for a five-network vote), but a random split inflates every one of them by 4.4--7.4 points, an
-effect we reproduce on BarkNet, where the tree behind each photo is known (4.1--5.6 points). Pasting each stem onto the
-background of another species lowers the vote's accuracy by 24 points, and the networks then name the background's species
-in 14--22\% of cases; training with random backgrounds recovers 22 of those points at a cost of 0.7 points on normal
-photos. Finally, we place a six-qubit variational circuit between a ResNet18 and its output layer and compare it with
+group photos of the same scene and evaluate with grouped five-fold cross-validation. Eleven fully fine-tuned networks,
+from AlexNet to the self-supervised DINOv3 vision transformer, reach 88--95\%, but a random split inflates every one of
+them by 4.1--7.4 points, an effect we reproduce on BarkNet, where the tree behind each photo is known (4.1--5.6 points).
+Pasting each stem onto the background of another species lowers a five-network vote's accuracy by 24 points, and the
+networks then name the background's species in 11--32\% of cases, most often DINOv3, the most accurate single network;
+training with random backgrounds recovers 22 of those points at a cost of 0.7 points on normal photos. Finally, we place a six-qubit variational circuit between a ResNet18 and its output layer and compare it with
 classical layers of the same size under identical training. On frozen features the best circuit is 2.8 points below its classical twin
 (95\% CI $-5.3$ to $-0.4$) and is not better with less data; on features from a fine-tuned ResNet18 it matches the
 twin ($-0.1$ points, $-1.6$ to 1.4) but does not exceed it. The circuit is robust to simulated gate noise. We release code,
@@ -55,7 +55,7 @@ pretrained network~\cite{mari2020}, are increasingly applied to image tasks. Cla
 comparison of the same size and training procedure~\cite{bowles2024}. This paper makes three contributions:
 \begin{enumerate}
 \item A leak-aware protocol for BambooBD (duplicate removal, grouped folds) and a measurement of how much a random split
-inflates accuracy, for frozen and fully fine-tuned networks, replicated on BarkNet~\cite{carpentier2018} with known tree
+inflates accuracy, for frozen and eleven fully fine-tuned networks, replicated on BarkNet~\cite{carpentier2018} with known tree
 identities.
 \item A background test that pastes segmented stems onto same- and other-species backgrounds, showing that fine-tuned
 networks rely substantially on the background, and that random-background training largely removes the reliance.
@@ -67,7 +67,7 @@ low-data runs, a circuit-size sweep and noisy simulation in Qiskit Aer.
 \textit{Bamboo classification.} Sawarkar et al.~\cite{sawarkar2024} combine AlexNet~\cite{krizhevsky2012},
 VGG16, VGG19~\cite{simonyan2015}, ResNet18~\cite{he2016} and GoogLeNet~\cite{szegedy2015} by majority voting for ten
 commercial species, reporting 92.8\% for the vote. We reuse these five networks and the voting rule, on a different
-dataset. Joshi and Bagade~\cite{joshi2025} classify four species at the nursery stage from 800 leaf photos; DenseNet121,
+dataset, and add six more recent networks. Joshi and Bagade~\cite{joshi2025} classify four species at the nursery stage from 800 leaf photos; DenseNet121,
 VGG16, VGG19 and MobileNetV2 reach 76.7--84.2\%, rising to 83.4--96.4\% after the images are augmented to 4,000. In
 their pipeline (Algorithm~1 of~\cite{joshi2025}) augmentation is applied before the train--test split, so
 augmented versions of one photo can appear on both sides; Section~V shows how much near-copies across the split can
@@ -111,6 +111,12 @@ class-weighted cross-entropy and mixed precision on 224$\times$224 inputs. Train
 15$^\circ$, crops of 60--100\% of the area, horizontal flips, brightness 0.7--1.3). The schedule is fixed and the last
 epoch is used, so test photos never guide training. Each network is trained on each fold with three seeds (300 runs on
 two NVIDIA T4 GPUs, 4.3 hours).
+
+\textit{Six more networks.} To test whether the findings hold for more recent architectures, we fine-tune
+DenseNet121~\cite{huang2017}, EfficientNet-B0~\cite{tan2019}, Inception-v3~\cite{szegedy2016},
+MobileNetV2~\cite{sandler2018} and ConvNeXt-Tiny~\cite{liu2022convnext} (ImageNet-1k weights) and the self-supervised
+vision transformer DINOv3 ViT-S/16~\cite{simeoni2025dinov3} (LVD-1689M weights) with the same recipe and 224-pixel
+inputs, for normal training, random-background training and the random split (270 runs, 3.4 hours).
 
 \subsection{Background test}
 Stem masks are obtained by thresholding Depth Anything~V2~\cite{yang2024depth} depth maps with Otsu's
@@ -167,13 +173,14 @@ brackets. On fine-tuned features the $R_Y$ circuit matches, but does not exceed,
 \label{fig:results}
 \end{figure*}
 
-Fig.~\ref{fig:results} summarises the main findings; Tables~\ref{tab:split}--\ref{tab:q} give the full numbers with
+Fig.~\ref{fig:results} summarises the main findings; Tables~\ref{tab:split}--\ref{tab:more} give the full numbers with
 intervals.
 
 \subsection{Random splits inflate accuracy}
 Table~\ref{tab:split} shows that accuracy falls steadily as groups grow. With frozen ResNet18 features, a random split
-scores 6.7 points above runs of 20. Full fine-tuning does not remove the gap: for every network a random split scores
-4.4 to 7.4 points higher, and every 95\% interval excludes zero (Table~\ref{tab:ft}). On BarkNet, where groups are
+scores 6.7 points above runs of 20. Full fine-tuning does not remove the gap: for each of the eleven networks a random split scores
+4.1 to 7.4 points higher, and every 95\% interval excludes zero (Tables~\ref{tab:ft} and~\ref{tab:more}). Newer
+networks are more accurate on grouped folds (DINOv3 94.7\%, ConvNeXt-Tiny 94.3\%) but are inflated by a similar amount. On BarkNet, where groups are
 known rather than inferred, the random split is 4.1--5.6 points higher for all five networks and 4.6 points (3.4 to 5.9)
 for the vote. The recipe of~\cite{sawarkar2024} applied to BambooBD reaches 88.5\% on a random split but 81.8\% on
 grouped folds.
@@ -224,23 +231,6 @@ Same $-$ other background & & 25.6 & 34.2 & 23.9 & 24.0 & 22.6 & 23.9 \\
 \end{tabular}
 \end{table*}
 
-\subsection{Networks rely on the background}
-With frozen ResNet18 features, the background alone (stem greyed out) is classified with 72.4\% accuracy, against
-84.4\% for the full photo and 78.4\% for the stem alone. After full fine-tuning, moving a stem onto a background of
-another species lowers the vote from 91.4\% (same-species background) to 67.6\%, and the networks name the background's
-species for 14--22\% of photos. Training with random backgrounds raises accuracy on other-species backgrounds by
-21.8 points (18.8 to 24.8) for the vote while changing accuracy on original photos by only $-0.7$ (\,$-1.6$ to 0.1).
-The stem alone is 2.8 points (1.5 to 4.3) below the full photo, so the background carries real but partly spurious
-information, for example other stems of the same species.
-
-\subsection{Quantum and classical middle layers}
-Table~\ref{tab:q} compares the middle layers on frozen features. The ZZ-encoded circuit trains poorly (29.1\%). The
-$R_Y$ circuit reaches 69.1\%, 2.8 points below its classical twin (95\% CI $-5.3$ to $-0.4$) and 4.5 points below
-using no middle layer at all ($-7.0$ to $-2.3$). The six-unit bottleneck itself costs accuracy: logistic regression on
-all 512 features reaches 83.9\%. With less training data the gap widens (10\% of the photos: $R_Y$ 42.3\%, twin
-49.5\%, none 57.2\%). In the size sweep (one seed), 8-qubit $R_Y$ matches the twin (73.6\% each) but not the model
-without a middle layer (76.5\%). On swapped backgrounds, $R_Y$ and the twin are within two points in every condition.
-
 \begin{table}[t]
 \caption{Middle layers on ResNet18 features: accuracy (\%), mean $\pm$ SD over folds, three seeds.}
 \label{tab:q}
@@ -262,6 +252,59 @@ q\_ry $-$ c\_twin & & $-2.8$ & $-0.1$ \\
 \end{tabular}
 \end{table}
 
+\begin{table*}[t]
+\caption{Six more fully fine-tuned networks on BambooBD: accuracy (\%), mean of three seeds over five grouped folds.
+The vote of eleven adds the five networks of Table~\ref{tab:ft}. bg.: background; ``names bg. species'': share of
+photos on other-species backgrounds assigned to the background's species.}
+\label{tab:more}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccccc}
+\toprule
+Training & Tested on & \shortstack{Dense-\\Net121} & \shortstack{Efficient-\\Net-B0} & \shortstack{Incep-\\tion-v3} & \shortstack{Mobile-\\NetV2} & \shortstack{Conv-\\NeXt-T} & \shortstack{DINOv3\\ViT-S} & \shortstack{Vote\\of six} & \shortstack{Vote of\\eleven} \\
+\midrule
+Normal & Original photo & 92.5 & 90.6 & 90.4 & 91.7 & 94.3 & 94.7 & 95.1 & 94.8 \\
+Normal & Same-species bg. & 88.4 & 81.8 & 84.3 & 86.9 & 92.5 & 91.9 & 93.4 & 93.3 \\
+Normal & Other-species bg. & 67.6 & 46.4 & 65.9 & 58.5 & 61.5 & 50.6 & 67.1 & 68.4 \\
+Random bg. & Original photo & 92.4 & 89.9 & 88.8 & 90.4 & 94.0 & 92.6 & 94.2 & 94.2 \\
+Random bg. & Other-species bg. & 89.5 & 83.1 & 84.7 & 85.1 & 91.7 & 90.3 & 91.4 & 91.2 \\
+Random split & Original photo & 97.3 & 95.6 & 96.4 & 96.9 & 98.9 & 98.9 & 98.7 & 98.5 \\
+\midrule
+Random split $-$ grouped & & 4.7 & 5.1 & 6.0 & 5.2 & 4.5 & 4.1 & 3.6 & 3.7 \\
+\quad 95\% CI & & \footnotesize[2.5, 7.4] & \footnotesize[3.1, 7.3] & \footnotesize[3.6, 8.8] & \footnotesize[3.1, 7.6] & \footnotesize[2.4, 7.0] & \footnotesize[1.9, 7.0] & \footnotesize[1.7, 6.0] & \footnotesize[1.7, 6.0] \\
+Same $-$ other bg. & & 20.8 & 35.4 & 18.4 & 28.4 & 31.0 & 41.2 & 26.4 & 24.9 \\
+\quad 95\% CI & & \footnotesize[18.2, 23.4] & \footnotesize[32.4, 38.3] & \footnotesize[16.1, 21.0] & \footnotesize[25.2, 31.4] & \footnotesize[27.5, 34.6] & \footnotesize[37.2, 45.1] & \footnotesize[23.2, 29.5] & \footnotesize[21.7, 27.9] \\
+Names bg. species & Normal training & 12.4 & 22.0 & 10.8 & 16.9 & 23.9 & 32.1 & 18.6 & 16.6 \\
+ & Random bg. training & 1.9 & 3.1 & 2.3 & 2.6 & 1.6 & 1.4 & 1.5 & 1.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Networks rely on the background}
+With frozen ResNet18 features, the background alone (stem greyed out) is classified with 72.4\% accuracy, against
+84.4\% for the full photo and 78.4\% for the stem alone. After full fine-tuning, moving a stem onto a background of
+another species lowers the vote from 91.4\% (same-species background) to 67.6\%, and the networks name the background's
+species for 14--22\% of photos. Training with random backgrounds raises accuracy on other-species backgrounds by
+21.8 points (18.8 to 24.8) for the vote while changing accuracy on original photos by only $-0.7$ (\,$-1.6$ to 0.1).
+The stem alone is 2.8 points (1.5 to 4.3) below the full photo, so the background carries real but partly spurious
+information, for example other stems of the same species.
+
+The six further networks show the same pattern (Table~\ref{tab:more}), and the effect is largest for DINOv3. The most
+accurate single network on original photos falls from 91.9\% to 50.6\% when the background changes species (41.2
+points, 37.2 to 45.1) and then names the background's species for 32\% of photos. Random-background training brings it
+to 90.3\% and 1.4\%, at a cost of 2.2 points (1.0 to 3.4) on original photos. Higher accuracy on original photos
+therefore does not mean less reliance on the background.
+
+\subsection{Quantum and classical middle layers}
+Table~\ref{tab:q} compares the middle layers on frozen features. The ZZ-encoded circuit trains poorly (29.1\%). The
+$R_Y$ circuit reaches 69.1\%, 2.8 points below its classical twin (95\% CI $-5.3$ to $-0.4$) and 4.5 points below
+using no middle layer at all ($-7.0$ to $-2.3$). The six-unit bottleneck itself costs accuracy: logistic regression on
+all 512 features reaches 83.9\%. With less training data the gap widens (10\% of the photos: $R_Y$ 42.3\%, twin
+49.5\%, none 57.2\%). In the size sweep (one seed), 8-qubit $R_Y$ matches the twin (73.6\% each) but not the model
+without a middle layer (76.5\%). On swapped backgrounds, $R_Y$ and the twin are within two points in every condition.
+
+
 \textit{Fine-tuned features.} The 15 fine-tuned ResNet18 networks reach 89.1\% with their own output layers.
 On their features every middle layer improves by 11--40 points (Table~\ref{tab:q}), and the gap between the $R_Y$
 circuit and its classical twin disappears: $-0.1$ points ($-1.6$ to 1.4), with similarly small differences against the
@@ -278,9 +321,10 @@ noiseless accuracy is already below the classical alternatives.
 \section{Discussion and Limitations}
 Because the comparison holds the networks, training recipe and seeds fixed and changes only which photos are held
 out, the gap between random and grouped splits cannot be explained by better or worse training: it measures how much
-easier the test becomes when near-copies of test photos are in the training set. For these networks a random split
-adds roughly five points even after full fine-tuning, and some of the remaining accuracy is recognition of the growing
-site rather than the plant. Our grouped accuracies are not an upper bound; stronger models or training may well exceed
+easier the test becomes when near-copies of test photos are in the training set. For all eleven networks a random split
+adds roughly four to seven points even after full fine-tuning, and some of the remaining accuracy is recognition of the growing
+site rather than the plant. A stronger, self-supervised backbone removed neither effect: DINOv3 was the most
+accurate network and relied on the background most. Our grouped accuracies are not an upper bound; stronger models or training may well exceed
 them. They are, however, the comparable reference, and future results on BambooBD should state the split used. Grouped
 folds and random-background training are cheap and should be the default. The quantum layer did not outperform its classical twin in any
 setting we tested; it fell behind on frozen features and matched it on fine-tuned ones. We read this as a careful null
@@ -293,7 +337,7 @@ from a depth model and were checked visually only; circuits were simulated, not 
 architecture of hybrid model was studied.
 
 \section{Conclusion}
-On BambooBD, fine-tuned CNNs reach about 94\% with a grouped, leak-free protocol, several points below what a random
+On BambooBD, fine-tuned networks reach 94--95\% with a grouped, leak-free protocol, several points below what a random
 split suggests, and they partly rely on backgrounds. A six-qubit variational layer is robust to simulated noise and,
 on fine-tuned features, matches but does not outperform classical layers of the same size. Code, splits, masks and predictions are available at
 \url{https://github.com/ihfaz297/bamboo-qpain}.

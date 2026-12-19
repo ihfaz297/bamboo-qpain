@@ -1,0 +1,57 @@
+model,arm,test,acc,seed_sd,says_background_species
+densenet121,normal,full,92.539,0.172,
+densenet121,normal,same,88.357,0.657,
+densenet121,normal,other,67.604,0.595,12.366
+densenet121,backgrounds,full,92.365,0.493,
+densenet121,backgrounds,same,91.318,0.554,
+densenet121,backgrounds,other,89.502,0.522,1.891
+densenet121,random,full,97.276,0.177,
+efficientnet_b0,normal,full,90.578,0.501,
+efficientnet_b0,normal,same,81.757,0.421,
+efficientnet_b0,normal,other,46.399,0.463,22.037
+efficientnet_b0,backgrounds,full,89.936,0.371,
+efficientnet_b0,backgrounds,same,87.333,0.36,
+efficientnet_b0,backgrounds,other,83.105,0.608,3.118
+efficientnet_b0,random,full,95.645,0.172,
+inception_v3,normal,full,90.37,0.378,
+inception_v3,normal,same,84.308,0.414,
+inception_v3,normal,other,65.863,0.461,10.828
+inception_v3,backgrounds,full,88.843,0.172,
+inception_v3,backgrounds,same,86.674,0.279,
+inception_v3,backgrounds,other,84.719,0.237,2.279
+inception_v3,random,full,96.356,0.298,
+mobilenet_v2,normal,full,91.688,0.13,
+mobilenet_v2,normal,same,86.853,0.327,
+mobilenet_v2,normal,other,58.494,0.539,16.941
+mobilenet_v2,backgrounds,full,90.422,0.501,
+mobilenet_v2,backgrounds,same,88.397,0.462,
+mobilenet_v2,backgrounds,other,85.129,0.323,2.58
+mobilenet_v2,random,full,96.859,0.049,
+convnext_tiny,normal,full,94.326,0.715,
+convnext_tiny,normal,same,92.521,1.01,
+convnext_tiny,normal,other,61.484,0.712,23.894
+convnext_tiny,backgrounds,full,94.031,0.26,
+convnext_tiny,backgrounds,same,93.366,0.292,
+convnext_tiny,backgrounds,other,91.746,0.282,1.631
+convnext_tiny,random,full,98.855,0.0,
+dinov3_vits16,normal,full,94.742,0.431,
+dinov3_vits16,normal,same,91.862,0.26,
+dinov3_vits16,normal,other,50.639,0.725,32.072
+dinov3_vits16,backgrounds,full,92.591,0.218,
+dinov3_vits16,backgrounds,same,91.336,0.258,
+dinov3_vits16,backgrounds,other,90.271,0.333,1.434
+dinov3_vits16,random,full,98.872,0.025,
+vote of six,normal,full,95.055,0.147,
+vote of six,normal,same,93.447,0.363,
+vote of six,normal,other,67.095,0.233,18.573
+vote of six,backgrounds,full,94.239,0.172,
+vote of six,backgrounds,same,92.926,0.216,
+vote of six,backgrounds,other,91.37,0.198,1.533
+vote of six,random,full,98.699,0.112,
+vote of eleven,normal,full,94.846,0.043,
+vote of eleven,normal,same,93.267,0.227,
+vote of eleven,normal,other,68.413,0.164,16.571
+vote of eleven,backgrounds,full,94.17,0.128,
+vote of eleven,backgrounds,same,92.961,0.214,
+vote of eleven,backgrounds,other,91.15,0.284,1.648
+vote of eleven,random,full,98.525,0.088,

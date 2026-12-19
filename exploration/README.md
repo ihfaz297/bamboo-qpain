@@ -89,3 +89,21 @@ All of each network fine-tuned, 15 epochs, 5 grouped folds x 3 seeds (`kaggle/fi
 
 Full numbers: `results/finetune_gpu.csv`, `results/finetune_gpu_differences.csv`; predictions in
 `results/finetune_gpu_predictions.npz`.
+
+## Six more fine-tuned networks (Kaggle GPU)
+
+`kaggle/finetune_more.py` fine-tunes DenseNet121, EfficientNet-B0, Inception-v3, MobileNetV2, ConvNeXt-Tiny and DINOv3
+ViT-S/16 with the recipe of `finetune_gpu.py` (normal, random-background and random-split training; 5 folds x 3 seeds,
+270 runs, 3.4 h on two T4s). `python kaggle/summarise.py <output folder> more` writes `results/finetune_more*.csv`.
+
+| Accuracy (%) | DenseNet121 | EffNet-B0 | Inception-v3 | MobileNetV2 | ConvNeXt-T | DINOv3 ViT-S | vote of six | vote of eleven |
+|---|---|---|---|---|---|---|---|---|
+| normal, original photo | 92.5 | 90.6 | 90.4 | 91.7 | 94.3 | 94.7 | 95.1 | 94.8 |
+| normal, other-species background | 67.6 | 46.4 | 65.9 | 58.5 | 61.5 | 50.6 | 67.1 | 68.4 |
+| random backgrounds, other-species background | 89.5 | 83.1 | 84.7 | 85.1 | 91.7 | 90.3 | 91.4 | 91.2 |
+| random split, original photo | 97.3 | 95.6 | 96.4 | 96.9 | 98.9 | 98.9 | 98.7 | 98.5 |
+
+- The random split inflates every network by 4.1–6.0 points; every 95% interval is above zero.
+- DINOv3 is the most accurate single network but relies on the background most: 41.2 points lost when the background
+  changes species, and 32% of those photos are assigned to the background's species (1.4% after random-background
+  training).
