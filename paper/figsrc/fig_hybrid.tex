@@ -1,0 +1,40 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{tikz,quantikz}
+\usepackage[T1]{fontenc}\usepackage{mathptmx}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\begin{document}
+\begin{minipage}{3.5in}\centering\footnotesize
+\begin{tikzpicture}[node distance=3.2mm,
+  b/.style={draw,rounded corners=1.5pt,align=center,minimum height=9mm,inner sep=2pt,font=\scriptsize},
+  a/.style={-{Stealth[length=1.6mm]},semithick},
+  lab/.style={font=\tiny,midway,above,inner sep=1pt}]
+\node[b,fill=gray!10] (img) {Photo\\$224{\times}224$};
+\node[b,fill=blue!6,right=of img] (cnn) {ResNet18\\(frozen or\\fine-tuned)};
+\node[b,fill=orange!10,right=5.5mm of cnn] (down) {Linear\\$512{\to}6$\\$\tanh{\cdot}s$};
+\node[b,fill=green!8,right=9mm of down,minimum width=13mm] (mid) {Middle\\layer\\$6{\to}6$};
+\node[b,fill=orange!10,right=5mm of mid] (head) {Linear\\$6{\to}9$};
+\node[b,fill=gray!10,right=of head] (out) {9\\species};
+\draw[a] (img)--(cnn); \draw[a] (cnn)--node[lab]{512}(down);
+\draw[a] (down)--node[lab]{6 angles}(mid); \draw[a] (mid)--node[lab]{6}(head); \draw[a] (head)--(out);
+\node[anchor=north west,align=left,font=\tiny,draw,dashed,inner sep=2pt] (opts) at ($(mid.south west)+(0,-2mm)$)
+ {\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}lr@{}}Quantum $R_Y$&18 angles, 10 CX\\Quantum ZZ&18 angles, 40 CX\\Classical twin&18 weights\\Classical dense&42 weights\\None&0\end{tabular}};
+\draw[densely dotted] (mid.south)--(mid.south|-opts.north);
+\node[below=1.5mm of down.south,anchor=north,font=\tiny,align=center] {$s{=}\pi/2$ ($R_Y$)\\$s{=}\pi$ (ZZ)};
+\node[above=0.5mm of mid,font=\tiny\itshape] {only part that changes};
+\end{tikzpicture}
+
+\vspace{1mm}(a)\vspace{2mm}
+
+\resizebox{\linewidth}{!}{%
+\begin{quantikz}[row sep=0.18cm,column sep=0.22cm]
+\lstick{$q_0$} & \gate{R_Y(x_0)}\gategroup[6,steps=1,style={dashed,rounded corners,inner sep=1pt},label style={label position=below,anchor=north,yshift=-0.2cm}]{encode} & \gate{R_Y(\theta_{0})}\gategroup[6,steps=7,style={dashed,rounded corners,fill=blue!4,inner sep=1pt},background,label style={label position=below,anchor=north,yshift=-0.2cm}]{layer 1} & & & & & \ctrl{1} & \gate{R_Y(\theta_{6})}\gategroup[6,steps=6,style={dashed,rounded corners,fill=blue!4,inner sep=1pt},background,label style={label position=below,anchor=north,yshift=-0.2cm}]{layer 2} & & & & & \ctrl{1} & \gate{R_Y(\theta_{12})}\gategroup[6,steps=1,style={dashed,rounded corners,fill=blue!4,inner sep=1pt},background,label style={label position=below,anchor=north,yshift=-0.2cm}]{final} & \meter{} \rstick{$\langle Z_0\rangle$}\\
+\lstick{$q_1$} & \gate{R_Y(x_1)} & \gate{R_Y(\theta_{1})} & & & & \ctrl{1} & \targ{} & \gate{R_Y(\theta_{7})} & & & & \ctrl{1} & \targ{} & \gate{R_Y(\theta_{13})} & \meter{} \rstick{$\langle Z_1\rangle$}\\
+\lstick{$q_2$} & \gate{R_Y(x_2)} & \gate{R_Y(\theta_{2})} & & & \ctrl{1} & \targ{} & & \gate{R_Y(\theta_{8})} & & & \ctrl{1} & \targ{} & & \gate{R_Y(\theta_{14})} & \meter{} \rstick{$\langle Z_2\rangle$}\\
+\lstick{$q_3$} & \gate{R_Y(x_3)} & \gate{R_Y(\theta_{3})} & & \ctrl{1} & \targ{} & & & \gate{R_Y(\theta_{9})} & & \ctrl{1} & \targ{} & & & \gate{R_Y(\theta_{15})} & \meter{} \rstick{$\langle Z_3\rangle$}\\
+\lstick{$q_4$} & \gate{R_Y(x_4)} & \gate{R_Y(\theta_{4})} & \ctrl{1} & \targ{} & & & & \gate{R_Y(\theta_{10})} & \ctrl{1} & \targ{} & & & & \gate{R_Y(\theta_{16})} & \meter{} \rstick{$\langle Z_4\rangle$}\\
+\lstick{$q_5$} & \gate{R_Y(x_5)} & \gate{R_Y(\theta_{5})} & \targ{} & & & & & \gate{R_Y(\theta_{11})} & \targ{} & & & & & \gate{R_Y(\theta_{17})} & \meter{} \rstick{$\langle Z_5\rangle$}
+\end{quantikz}}
+
+\vspace{1mm}(b)
+\end{minipage}
+\end{document}

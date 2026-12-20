@@ -26,7 +26,7 @@ Bangladesh, and ask how much of the accuracy that standard models reach depends 
 background. After removing 39 exact duplicates we
 group photos of the same scene and evaluate with grouped five-fold cross-validation. Eleven fully fine-tuned networks,
 from AlexNet to the self-supervised DINOv3 vision transformer, reach 88--95\%, but a random split inflates every one of
-them by 4.1--7.4 points, in every one of ten assignments of groups to folds, an effect we reproduce on BarkNet, where the tree behind each photo is known (4.1--5.6 points).
+them by 4.1--7.4 points. With frozen features the inflation holds in each of ten assignments of groups to folds and on BarkNet, where the tree behind each photo is known (4.1--5.6 points).
 Pasting each stem onto the background of another species lowers a five-network vote's accuracy by 24 points relative to a same-species background, and the
 networks then name the background's species in 11--32\% of cases, most often DINOv3, the most accurate single network;
 training with random backgrounds recovers 22 of those points at a cost of 0.7 points on normal photos. Finally, we place a six-qubit variational circuit between a ResNet18 and its output layer and compare it with
@@ -60,13 +60,21 @@ rather than the model. We therefore evaluate classical and hybrid models with th
 makes three contributions:
 \begin{enumerate}
 \item A leak-aware protocol for BambooBD (duplicate removal, grouped folds) and a measurement of how much a random split
-inflates accuracy, for frozen and eleven fully fine-tuned networks, replicated on BarkNet~\cite{carpentier2018} with known tree
-identities.
+inflates accuracy, for frozen and eleven fully fine-tuned networks, with a frozen-feature replication on
+BarkNet~\cite{carpentier2018}, where tree identities are known.
 \item A background test that pastes segmented stems onto same- and other-species backgrounds, showing that fine-tuned
 networks rely substantially on the background, and that random-background training largely removes the reliance.
 \item A controlled comparison, under that protocol, of two six-qubit circuits against classical layers with equal or more parameters, with
 low-data runs, a circuit-size sweep and noisy simulation in Qiskit Aer.
 \end{enumerate}
+Fig.~\ref{fig:method} gives an overview of the study.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_method.pdf}
+\caption{Overview of the study. All three experiments use the same grouped folds and the same group bootstrap.}
+\label{fig:method}
+\end{figure*}
 
 \section{Related Work}
 \textit{Bamboo classification.} Sawarkar et al.~\cite{sawarkar2024} combine AlexNet~\cite{krizhevsky2012},
@@ -101,7 +109,7 @@ numbers, and groups are merged when a 256-bit difference hash marks two photos a
 apart). This yields 97 groups. All experiments use five folds, stratified by species, with every group in a single fold.
 The groups, not the photos, are the independent units: each species has 8--13 groups, so a test fold holds one to
 three groups of each species.
-Because the grouping is inferred, we also report runs of 10 and 40 and verify the effect on BarkNet.
+Because the grouping is inferred, we also report runs of 10 and 40 and verify the effect on BarkNet, both with frozen features.
 
 \textit{BarkNet.} BarkNet 1.0~\cite{carpentier2018} records the tree in each photo. We sample up to eight photos per tree
 for nine species (2,848 photos, 361 trees) and compare a random split with a split by tree.
@@ -147,15 +155,20 @@ species, stem on a background of another species.}
 \end{figure}
 
 \subsection{Hybrid quantum--classical model}
-All models share the structure
-\begin{align*}
-&\text{image}\rightarrow\text{ResNet18}\rightarrow\mathbb{R}^{512}\xrightarrow{\text{Linear}+\tanh}\mathbb{R}^{6}\\
-&\quad\rightarrow\text{middle layer}\rightarrow\mathbb{R}^{6}\xrightarrow{\text{Linear}}\mathbb{R}^{9},
-\end{align*}
-and differ only in the middle layer:
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_hybrid.pdf}
+\caption{(a) The hybrid model; only the middle layer changes between models, and $s$ scales the six inputs to angles.
+(b) The $R_Y$ circuit: angle encoding, then RealAmplitudes with two repetitions and a reverse-linear CX chain (18
+trainable angles, 10 CX gates, depth 11), read out as $\langle Z_i\rangle$ on each qubit. The ZZ circuit replaces the
+encoding by a fully entangling ZZ feature map (40 CX gates in total).}
+\label{fig:hybrid}
+\end{figure}
+All models share the structure of Fig.~\ref{fig:hybrid}(a), a ResNet18, a linear layer with $\tanh$ from 512 to six
+units, a middle layer, and a linear output layer for the nine species, and differ only in the middle layer:
 \textbf{q\_zz}, a ZZ feature map~\cite{havlicek2019} (full entanglement) followed by a two-layer RealAmplitudes ansatz,
 read out as $\langle Z_i\rangle$ on each of six qubits (18 parameters);
-\textbf{q\_ry}, the same ansatz after single-qubit $R_Y$ angle encoding (18);
+\textbf{q\_ry}, the same ansatz after single-qubit $R_Y$ angle encoding (18; Fig.~\ref{fig:hybrid}(b));
 \textbf{c\_twin}, three $2\times2$ blocks with bias and $\tanh$ (18);
 \textbf{c\_dense}, a dense $6\times6$ layer with $\tanh$ (42); and \textbf{none} (0).
 The six inputs are scaled to $[-\pi,\pi]$ for ZZ and $[-\pi/2,\pi/2]$ for $R_Y$.
@@ -187,53 +200,34 @@ brackets. On fine-tuned features the $R_Y$ circuit matches, but does not exceed,
 \label{fig:results}
 \end{figure*}
 
-Fig.~\ref{fig:results} summarises the main findings; Tables~\ref{tab:split}--\ref{tab:more} give the full numbers with
+Fig.~\ref{fig:results} summarises the main findings; Tables~\ref{tab:ft}--\ref{tab:more} give the full numbers with
 intervals.
 
 \subsection{Random splits inflate accuracy}
-Table~\ref{tab:split} shows that accuracy falls steadily as groups grow. With frozen ResNet18 features, a random split
-scores 6.7 points above runs of 20. Full fine-tuning does not remove the gap: for each of the eleven networks a random split scores
+With frozen ResNet18 features, a random split scores 6.7 points above runs of 20. Full fine-tuning does not remove the gap: for each of the eleven networks a random split scores
 4.1 to 7.4 points higher, and every 95\% interval excludes zero (Tables~\ref{tab:ft} and~\ref{tab:more}). Newer
 networks are more accurate on grouped folds (DINOv3 94.7\%, ConvNeXt-Tiny 94.3\%) but are inflated by a similar amount. On BarkNet, where groups are
-known rather than inferred, the random split is 4.1--5.6 points higher for all five networks and 4.6 points (3.4 to 5.9)
-for the vote. The method of~\cite{sawarkar2024} (frozen networks, a retrained last layer with their reported
+known rather than inferred, a random split with frozen features is 4.1--5.6 points higher for all five networks
+(ResNet18: 87.6 vs.\ 83.5\%, 2.9 to 5.4) and 4.6 points (3.4 to 5.9) for the vote. The method of~\cite{sawarkar2024} (frozen networks, a retrained last layer with their reported
 settings, and voting; their optimiser is not stated, so we assume SGD with momentum 0.9) reaches 88.5\% on a random
 split but 81.8\% on grouped folds.
 
-\textit{Robustness of the split.} Over ten random assignments of groups to folds, frozen ResNet18 with runs of 20
-reaches 83.6 $\pm$ 0.6\% (82.5--84.5), and the random split is 6.1--8.0 points higher in every assignment, so the
-result does not hinge on one set of folds. The grouping does not, however, reach a point where the test stops getting
-harder. The cosine similarity of each test photo to its nearest training photo of the same species falls from 0.895
+\textit{Robustness of the split.} Accuracy falls steadily as groups grow: with frozen ResNet18 features from 90.6\%
+on a random split to 85.7, 83.9 and 80.5\% for runs of 10, 20 and 40, and for the vote of five from 94.7\% to 88.2\%
+(runs of 20) and 84.8\% (runs of 40). Over ten random assignments of groups to folds, runs of 20 give 83.6 $\pm$
+0.6\% (82.5--84.5) for ResNet18 and 87.0 $\pm$ 0.8\% (86.0--88.4) for the vote, and in every assignment the random split
+is 6.1--8.0 points higher for both, so the result does not hinge on one set of folds. Our runs-of-20 folds sit near the
+top of that range, and our runs-of-40 folds are favourable (the vote averages 81.4 $\pm$ 1.7\% over the ten
+assignments). The grouping does not reach a point where the test stops getting harder. The cosine similarity of each test photo to its nearest training photo of the same species falls from 0.895
 (random) to 0.880, 0.875 and 0.870 for runs of 10, 20 and 40, and 1-nearest-neighbour accuracy from 88.8\% to 82.8,
 78.2 and 73.9\%. The largest step is the first: 43\% of test photos have a training photo with similarity above 0.9
 under a random split, against 26\% with runs of 10. Larger runs keep removing similar photos, which may be residual
 near-copies or neighbouring stems of the same clump, so runs of 20 are a moderate rather than a conservative protocol.
 
-\begin{table}[t]
-\caption{Effect of the split. Accuracy (\%) of logistic regression on frozen ImageNet features. Runs of 10 were
-evaluated for ResNet18 only.}
-\label{tab:split}
-\centering
-\begin{tabular}{lcc}
-\toprule
-Split & ResNet18 & Vote of five \\
-\midrule
-\multicolumn{3}{l}{\textit{BambooBD, 5 folds}} \\
-Random & 90.6 & 94.7 \\
-Runs of 10 & 85.7 & -- \\
-Runs of 20 (main protocol) & 83.9 & 88.2 \\
-Runs of 40 & 80.5 & 84.8 \\
-\midrule
-\multicolumn{3}{l}{\textit{BarkNet, 9 species, 5 folds}} \\
-Random & 87.6 & 90.7 \\
-By tree & 83.5 & 86.1 \\
-Difference (95\% CI) & 4.1 (2.9, 5.4) & 4.6 (3.4, 5.9) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \begin{table*}[t]
-\caption{Fully fine-tuned networks on BambooBD: accuracy (\%), mean of three seeds over five grouped folds.}
+\caption{Fully fine-tuned networks on BambooBD: accuracy (\%), mean of three seeds over five grouped folds.
+Parameters exclude the 9-class output layer; seconds per run: median time to train for 15 epochs and test, normal
+training, one Kaggle T4 GPU; votes: sums.}
 \label{tab:ft}
 \centering
 \begin{tabular}{llcccccc}
@@ -252,6 +246,9 @@ Random split $-$ grouped & & 5.1 & 7.4 & 5.8 & 4.8 & 4.9 & 4.4 \\
 \quad 95\% CI & & \footnotesize[2.9, 7.8] & \footnotesize[4.2, 11.7] & \footnotesize[3.3, 9.0] & \footnotesize[2.4, 7.8] & \footnotesize[2.9, 7.0] & \footnotesize[2.3, 6.9] \\
 Same $-$ other background & & 25.6 & 34.2 & 23.9 & 24.0 & 22.6 & 23.9 \\
 \quad 95\% CI & & \footnotesize[22.7, 28.4] & \footnotesize[31.3, 37.0] & \footnotesize[21.0, 27.0] & \footnotesize[21.0, 27.2] & \footnotesize[19.5, 25.7] & \footnotesize[20.9, 26.8] \\
+\midrule
+Parameters (M) & & 11.2 & 57.0 & 5.6 & 134.3 & 139.6 & 347.7 \\
+Seconds per run & & 33 & 31 & 49 & 187 & 216 & 516 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -280,7 +277,8 @@ q\_ry $-$ c\_twin & & $-2.8$ & $-0.1$ \\
 \begin{table*}[t]
 \caption{Six more fully fine-tuned networks on BambooBD: accuracy (\%), mean of three seeds over five grouped folds.
 The vote of eleven adds the five networks of Table~\ref{tab:ft}. bg.: background; ``names bg. species'': share of
-photos on other-species backgrounds assigned to the background's species.}
+photos on other-species backgrounds assigned to the background's species. Parameters and seconds as in
+Table~\ref{tab:ft}.}
 \label{tab:more}
 \centering
 \setlength{\tabcolsep}{3pt}
@@ -301,6 +299,9 @@ Same $-$ other bg. & & 20.8 & 35.4 & 18.4 & 28.4 & 31.0 & 41.2 & 26.4 & 24.9 \\
 \quad 95\% CI & & \footnotesize[18.2, 23.4] & \footnotesize[32.4, 38.3] & \footnotesize[16.1, 21.0] & \footnotesize[25.2, 31.4] & \footnotesize[27.5, 34.6] & \footnotesize[37.2, 45.1] & \footnotesize[23.2, 29.5] & \footnotesize[21.7, 27.9] \\
 Names bg. species & Normal training & 12.4 & 22.0 & 10.8 & 16.9 & 23.9 & 32.1 & 18.6 & 16.6 \\
  & Random bg. training & 1.9 & 3.1 & 2.3 & 2.6 & 1.6 & 1.4 & 1.5 & 1.6 \\
+\midrule
+Parameters (M) & & 7.0 & 4.0 & 21.8 & 2.2 & 27.8 & 21.6 & 84.4 & 432.1 \\
+Seconds per run & & 106 & 53 & 68 & 39 & 123 & 101 & 490 & 1006 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -327,7 +328,8 @@ points, 37.2 to 45.1) and then names the background's species for 32\% of photos
 to 90.3\% and 1.4\%, at a cost of 2.2 points (1.0 to 3.4) on original photos. Higher accuracy on original photos
 therefore does not mean less reliance on the background. Balanced accuracy and macro-F1 differ from accuracy by at
 most 0.1 points for DINOv3, ConvNeXt-Tiny and DenseNet121; the hardest species are Bhudum and Mirtinga (86 and 89\%
-recall for DINOv3).
+recall for DINOv3). DINOv3's most frequent errors, shared by ConvNeXt-Tiny, are Bhudum predicted as Kanta (9.7\% of
+Bhudum photos) and Hedge as Mirtinga (4.1\%).
 
 \subsection{Quantum and classical middle layers}
 Table~\ref{tab:q} compares the middle layers on frozen features. The ZZ-encoded circuit trains poorly (29.1\%). The
@@ -370,7 +372,8 @@ rather than evidence against quantum models in general, consistent with~\cite{bo
 
 Limitations: all BambooBD photos come from one site, so no experiment tests a new location; the grouping of photos is
 inferred from file numbers and image hashes, and accuracy keeps falling as groups grow, so the grouped numbers are not a
-lower bound either, although BarkNet shows a similar effect with known groups; isolated or cut culms and other sites
+lower bound either, although BarkNet shows a similar effect with known groups; group size and fold assignment were
+varied, and BarkNet tested, with frozen features only; isolated or cut culms and other sites
 were not tested, so accuracy outside a grove like the training site is unknown; stem masks come from a depth model and
 were checked visually only; training recipes were shared rather than tuned per network; circuits were simulated, not
 run on quantum hardware; and only one architecture of hybrid model was studied.

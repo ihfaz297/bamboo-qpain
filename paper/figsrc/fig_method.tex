@@ -1,0 +1,48 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{tikz}\usepackage[T1]{fontenc}\usepackage{mathptmx}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  b/.style={draw,rounded corners=1.5pt,align=center,inner sep=2pt,font=\fontsize{6.5}{7.6}\selectfont},
+  d/.style={b,text width=27mm},
+  e/.style={b,text width=40mm},
+  t/.style={font=\fontsize{7}{8}\selectfont\bfseries,anchor=south west,inner sep=1pt},
+  a/.style={-{Stealth[length=1.4mm]},semithick},
+  lane/.style={draw=#1!50,fill=#1!5,rounded corners=3pt,inner sep=1.8mm}]
+% ---- data / split column
+\node[d,fill=gray!12] (raw) {BambooBD v2\\1,960 photos, 9 species};
+\node[d,below=2mm of raw] (dup) {39 exact duplicates removed\\$\to$ 1,921 photos};
+\node[d,below=2mm of dup] (grp) {Runs of 20 photo numbers,\\merged by dHash\\$\to$ 97 groups};
+\node[d,below=2mm of grp,fill=blue!8] (cv) {Stratified grouped 5-fold CV\\\textit{vs.} random 5-fold split};
+\foreach \u/\v in {raw/dup,dup/grp,grp/cv} \draw[a] (\u)--(\v);
+\begin{scope}[on background layer]\node[lane=gray,fit=(raw)(cv)] (L0) {};\end{scope}
+\node[t,anchor=south west] at ($(L0.north west)+(0,-0.3mm)$) {Leak-aware protocol};
+% ---- lane A
+\node[e,right=11mm of raw.north east,anchor=north west] (a1) {11 pretrained networks (10 CNNs +\\DINOv3 ViT-S), all layers\\fine-tuned, 15 epochs, 3 seeds};
+\node[e,right=2.5mm of a1] (a2) {Grouped vs.\ random split;\\frozen features: 10 fold assignments,\\runs of 10 / 20 / 40};
+\draw[a] (a1)--(a2);
+\begin{scope}[on background layer]\node[lane=orange,fit=(a1)(a2)] (LA) {};\end{scope}
+\node[t,anchor=south west] at ($(LA.north west)+(0,-0.3mm)$) {A\quad How much does leakage inflate accuracy?};
+% ---- lane B
+\node[e,below=10mm of a1] (b1) {Stem masks: Depth Anything V2\\+ Otsu; Telea inpainting};
+\node[e,right=2.5mm of b1] (b2) {Test: stem on same- vs.\ other-\\species background (3 draws);\\train normal / random background\\/ stem only (5 networks)};
+\draw[a] (b1)--(b2);
+\begin{scope}[on background layer]\node[lane=green!60!black,fit=(b1)(b2)] (LB) {};\end{scope}
+\node[t,anchor=south west] at ($(LB.north west)+(0,-0.3mm)$) {B\quad Do the networks use the background?};
+% ---- lane C
+\node[e,below=10mm of b1] (c1) {ResNet18 features (frozen or\\fine-tuned) $\to$ 6 angles $\to$\\middle layer $\to$ 9 classes};
+\node[e,right=2.5mm of c1] (c2) {$R_Y$ / ZZ circuit vs.\ classical twin,\\dense, none; exact simulation;\\Aer CX noise $p_2\!\le\!0.05$, 1,024 shots};
+\draw[a] (c1)--(c2);
+\begin{scope}[on background layer]\node[lane=violet,fit=(c1)(c2)] (LC) {};\end{scope}
+\node[t,anchor=south west] at ($(LC.north west)+(0,-0.3mm)$) {C\quad Does a quantum middle layer help?};
+% ---- arrows from protocol to lanes
+\coordinate (j) at ($(L0.east)+(4mm,0)$);
+\draw[semithick] (L0.east)--(j);
+\foreach \L in {LA,LB,LC} \draw[a] (j) |- (\L.west);
+% ---- evaluation
+\node[b,text width=22mm,fill=yellow!10,right=8mm of LB.east,anchor=west] (ev) {Group bootstrap\\(10,000 resamples)\\[1pt]accuracy and paired\\differences, 95\% CI};
+\coordinate (k) at ($(ev.west)+(-4mm,0)$);
+\foreach \L in {LA,LB,LC} \draw[semithick] (\L.east) -| (k);
+\draw[a] (k)--(ev);
+\end{tikzpicture}
+\end{document}
