@@ -12,12 +12,26 @@
 \renewcommand{\textfraction}{0.07}
 \begin{document}
 
-\title{Leakage-Aware Evaluation of Bamboo Species Classification on BambooBD,\\
+\title{Leakage-Aware Evaluation of Bamboo Species Classification,
 with a Controlled Quantum--Classical Comparison}
 
-\author{\IEEEauthorblockN{\todo{Author names}}
-\IEEEauthorblockA{\todo{Department, institution, city, country}\\
-\todo{email}}}
+\author{
+\IEEEauthorblockN{
+MD. Nazmul Islam Mahin\IEEEauthorrefmark{1},
+Ihfaz Ahmed Adib\IEEEauthorrefmark{1},
+Sanjoy Kumar Sarker\IEEEauthorrefmark{1}\\
+M. Shahidur Rahman\IEEEauthorrefmark{2}
+}
+\IEEEauthorblockA{
+Department of Computer Science and Engineering\\
+Shahjalal University of Science and Technology\\
+Sylhet, Bangladesh
+}
+\IEEEauthorblockA{
+Emails: mdnazmulislammahin45@gmail.com, adib000297@gmail.com, 
+csesanjoy22@gmail.com, rahmanms@sust.edu
+}
+}
 
 \maketitle
 
@@ -338,24 +352,20 @@ $R_Y$ circuits on frozen features (10 CX gates; one seed, 70.2\% without noise) 
 24.4\%. Circuits on fine-tuned features were not simulated with noise.
 
 \section{Discussion and Limitations}
-Because the comparison holds the networks, training recipe and seeds fixed and changes only which photos are held
-out, the gap between random and grouped splits cannot be explained by better or worse training: it measures how much easier the test becomes when photos from the same groups, near-copies included, are in the training set. For all eleven networks a random split
-adds roughly four to seven points even after full fine-tuning, and part of the remaining accuracy draws on the surrounding clump
-rather than the stem itself. A stronger backbone removed neither effect: DINOv3 was the most
-accurate network and relied on the background most. Our grouped accuracies are not an upper bound; stronger models or training may well exceed
-them. They are, however, the comparable reference, and future results on BambooBD should state the split used. Grouped folds should be the default, and results after random-background training should be reported alongside normal training. The quantum layer did not outperform its classical twin in any
-setting we tested; it fell behind on frozen features and matched it on fine-tuned ones. Because no middle layer improved
-on having none, the comparison shows that the circuit is not worse than classical layers of its size on good features,
-but it cannot show what a circuit would add to a model that needs its middle layer. We read this as a null result
-rather than evidence against quantum models in general, consistent with~\cite{bowles2024}.
+With networks, recipe and seeds fixed, the gap between random and grouped splits measures how much easier the test
+becomes when photos from the same groups are in training: four to seven points for all eleven networks, even after full
+fine-tuning. Part of the remaining accuracy draws on the surrounding clump rather than the stem, and a stronger backbone
+(DINOv3) removed neither effect. Grouped accuracies are not an upper bound, but they are the comparable reference:
+future results on BambooBD should state the split and report random-background training alongside normal training.
+The circuit never outperformed its classical twin; it fell behind on frozen features and matched it on fine-tuned ones.
+Because no middle layer beat having none, this is a null result for this architecture rather than evidence against
+quantum models in general~\cite{bowles2024}.
 
-Limitations: all BambooBD photos come from one site, so no experiment tests a new location; the grouping of photos is
-inferred from file numbers and image hashes, and accuracy keeps falling as groups grow, so the grouped numbers are not a
-lower bound either, although BarkNet shows a similar effect with known groups; group size and fold assignment were
-varied, and BarkNet tested, with frozen features only; isolated or cut culms and other sites
-were not tested, so accuracy outside a grove like the training site is unknown; stem masks come from a depth model and
-were checked visually only; training recipes were shared rather than tuned per network, including the learning rate of the circuits; same-species donors were not restricted to other groups; noise was simulated for one seed; circuits were simulated, not
-run on quantum hardware; and only one architecture of hybrid model was studied.
+Limitations: all photos come from one site; groups are inferred from file numbers and hashes, so grouped numbers are
+not a lower bound either, although BarkNet shows a similar effect with known groups; group size, fold assignment and
+BarkNet were tested with frozen features only; isolated or cut culms were not tested; stem masks were checked visually
+only; same-species donors were not restricted to other groups; recipes, including the circuits' learning rate, were not
+tuned per model; noise was simulated for one seed and not on hardware; and only one hybrid architecture was studied.
 
 \section{Conclusion}
 On BambooBD, fine-tuned networks reach 88--95\% with a grouped, leak-aware protocol, several points below what a random
@@ -364,8 +374,7 @@ on fine-tuned features, matches but does not outperform classical layers of the 
 \url{https://github.com/ihfaz297/bamboo-qpain}.
 
 \section*{Acknowledgment}
-\todo{Funding, if any. Per IEEE policy, name any AI system used to write text or code and the sections it was used
-for.}
+The authors acknowledge the creators of the BambooBD dataset for making the dataset publicly available, which made this research possible. The authors also acknowledge the use of Claude (Anthropic) for language editing and manuscript consistency checking during the preparation of this paper. All AI-assisted suggestions were reviewed by the authors, who take full responsibility for the final content of the manuscript.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
