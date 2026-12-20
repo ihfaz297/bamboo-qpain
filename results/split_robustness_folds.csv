@@ -1,0 +1,41 @@
+split,seed,lr_accuracy,n_groups
+random,0,0.9058,1921
+random,1,0.9021,1921
+random,2,0.9021,1921
+random,3,0.9073,1921
+random,4,0.9084,1921
+random,5,0.9053,1921
+random,6,0.9084,1921
+random,7,0.9068,1921
+random,8,0.9032,1921
+random,9,0.9042,1921
+groups of 10,0,0.8574,187
+groups of 10,1,0.8662,187
+groups of 10,2,0.8667,187
+groups of 10,3,0.8631,187
+groups of 10,4,0.8621,187
+groups of 10,5,0.8699,187
+groups of 10,6,0.8782,187
+groups of 10,7,0.8693,187
+groups of 10,8,0.8699,187
+groups of 10,9,0.8714,187
+groups of 20,0,0.8386,97
+groups of 20,1,0.8407,97
+groups of 20,2,0.8319,97
+groups of 20,3,0.8365,97
+groups of 20,4,0.8329,97
+groups of 20,5,0.8251,97
+groups of 20,6,0.8391,97
+groups of 20,7,0.8449,97
+groups of 20,8,0.8412,97
+groups of 20,9,0.8298,97
+groups of 40,0,0.8053,52
+groups of 40,1,0.7933,52
+groups of 40,2,0.7985,52
+groups of 40,3,0.7985,52
+groups of 40,4,0.8043,52
+groups of 40,5,0.7902,52
+groups of 40,6,0.785,52
+groups of 40,7,0.8001,52
+groups of 40,8,0.7871,52
+groups of 40,9,0.7965,52
