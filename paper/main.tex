@@ -227,28 +227,28 @@ near-copies or neighbouring stems of the same clump, so runs of 20 are a moderat
 \begin{table*}[t]
 \caption{Fully fine-tuned networks on BambooBD: accuracy (\%), mean of three seeds over five grouped folds.
 Parameters exclude the 9-class output layer; seconds per run: median time to train for 15 epochs and test, normal
-training, one Kaggle T4 GPU; votes: sums.}
+training, one Kaggle T4 GPU; votes: sums. bg.: background.}
 \label{tab:ft}
 \centering
-\begin{tabular}{llcccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Training & Tested on & ResNet18 & AlexNet & GoogLeNet & VGG16 & VGG19 & Vote of five \\
+Training: tested on & ResNet18 & AlexNet & GoogLeNet & VGG16 & VGG19 & Vote of five \\
 \midrule
-Normal & Original photo & 92.2 & 88.2 & 90.4 & 92.3 & 92.6 & 93.9 \\
-Normal & Same-species background & 89.0 & 81.6 & 83.5 & 89.9 & 88.5 & 91.4 \\
-Normal & Other-species background & 63.4 & 47.4 & 59.6 & 65.8 & 65.9 & 67.6 \\
-Random backgrounds & Original photo & 91.0 & 87.0 & 89.3 & 90.7 & 90.8 & 93.2 \\
-Random backgrounds & Other-species background & 87.3 & 78.2 & 83.7 & 87.1 & 87.9 & 89.3 \\
-Stem only & Stem only & 89.1 & 84.5 & 87.4 & 89.3 & 89.5 & 91.1 \\
-Normal, random split & Original photo & 97.3 & 95.7 & 96.2 & 97.1 & 97.5 & 98.2 \\
+Normal: original photo & 92.2 & 88.2 & 90.4 & 92.3 & 92.6 & 93.9 \\
+Normal: same-species bg. & 89.0 & 81.6 & 83.5 & 89.9 & 88.5 & 91.4 \\
+Normal: other-species bg. & 63.4 & 47.4 & 59.6 & 65.8 & 65.9 & 67.6 \\
+Random bg.: original photo & 91.0 & 87.0 & 89.3 & 90.7 & 90.8 & 93.2 \\
+Random bg.: other-species bg. & 87.3 & 78.2 & 83.7 & 87.1 & 87.9 & 89.3 \\
+Stem only: stem only & 89.1 & 84.5 & 87.4 & 89.3 & 89.5 & 91.1 \\
+Random split: original photo & 97.3 & 95.7 & 96.2 & 97.1 & 97.5 & 98.2 \\
 \midrule
-Random split $-$ grouped & & 5.1 & 7.4 & 5.8 & 4.8 & 4.9 & 4.4 \\
-\quad 95\% CI & & \footnotesize[2.9, 7.8] & \footnotesize[4.2, 11.7] & \footnotesize[3.3, 9.0] & \footnotesize[2.4, 7.8] & \footnotesize[2.9, 7.0] & \footnotesize[2.3, 6.9] \\
-Same $-$ other background & & 25.6 & 34.2 & 23.9 & 24.0 & 22.6 & 23.9 \\
-\quad 95\% CI & & \footnotesize[22.7, 28.4] & \footnotesize[31.3, 37.0] & \footnotesize[21.0, 27.0] & \footnotesize[21.0, 27.2] & \footnotesize[19.5, 25.7] & \footnotesize[20.9, 26.8] \\
+Random split $-$ grouped & 5.1 & 7.4 & 5.8 & 4.8 & 4.9 & 4.4 \\
+\quad 95\% CI & \footnotesize[2.9, 7.8] & \footnotesize[4.2, 11.7] & \footnotesize[3.3, 9.0] & \footnotesize[2.4, 7.8] & \footnotesize[2.9, 7.0] & \footnotesize[2.3, 6.9] \\
+Same $-$ other bg. & 25.6 & 34.2 & 23.9 & 24.0 & 22.6 & 23.9 \\
+\quad 95\% CI & \footnotesize[22.7, 28.4] & \footnotesize[31.3, 37.0] & \footnotesize[21.0, 27.0] & \footnotesize[21.0, 27.2] & \footnotesize[19.5, 25.7] & \footnotesize[20.9, 26.8] \\
 \midrule
-Parameters (M) & & 11.2 & 57.0 & 5.6 & 134.3 & 139.6 & 347.7 \\
-Seconds per run & & 33 & 31 & 49 & 187 & 216 & 516 \\
+Parameters (M) & 11.2 & 57.0 & 5.6 & 134.3 & 139.6 & 347.7 \\
+Seconds per run & 33 & 31 & 49 & 187 & 216 & 516 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -262,7 +262,7 @@ Seconds per run & & 33 & 31 & 49 & 187 & 216 & 516 \\
 \toprule
 Middle layer & Params & Frozen & Fine-tuned \\
 \midrule
-q\_zz (ZZ map + ansatz) & 18 & 29.1 $\pm$ 1.3 & 68.8 $\pm$ 6.3 \\
+q\_zz (ZZ + ansatz) & 18 & 29.1 $\pm$ 1.3 & 68.8 $\pm$ 6.3 \\
 q\_ry ($R_Y$ + ansatz) & 18 & 69.1 $\pm$ 5.7 & 84.0 $\pm$ 6.0 \\
 c\_twin (2$\times$2 blocks) & 18 & 71.9 $\pm$ 3.7 & 84.1 $\pm$ 8.3 \\
 c\_dense (6$\times$6) & 42 & 71.3 $\pm$ 6.1 & 84.9 $\pm$ 8.4 \\
@@ -281,27 +281,28 @@ photos on other-species backgrounds assigned to the background's species. Parame
 Table~\ref{tab:ft}.}
 \label{tab:more}
 \centering
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llcccccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
 \toprule
-Training & Tested on & \shortstack{Dense-\\Net121} & \shortstack{Efficient-\\Net-B0} & \shortstack{Incep-\\tion-v3} & \shortstack{Mobile-\\NetV2} & \shortstack{Conv-\\NeXt-T} & \shortstack{DINOv3\\ViT-S} & \shortstack{Vote\\of six} & \shortstack{Vote of\\eleven} \\
+ & Dense- & Efficient- & Incep- & Mobile- & Conv- & DINOv3 & Vote & Vote of \\
+Training: tested on & Net121 & Net-B0 & tion-v3 & NetV2 & NeXt-T & ViT-S & of six & eleven \\
 \midrule
-Normal & Original photo & 92.5 & 90.6 & 90.4 & 91.7 & 94.3 & 94.7 & 95.1 & 94.8 \\
-Normal & Same-species bg. & 88.4 & 81.8 & 84.3 & 86.9 & 92.5 & 91.9 & 93.4 & 93.3 \\
-Normal & Other-species bg. & 67.6 & 46.4 & 65.9 & 58.5 & 61.5 & 50.6 & 67.1 & 68.4 \\
-Random bg. & Original photo & 92.4 & 89.9 & 88.8 & 90.4 & 94.0 & 92.6 & 94.2 & 94.2 \\
-Random bg. & Other-species bg. & 89.5 & 83.1 & 84.7 & 85.1 & 91.7 & 90.3 & 91.4 & 91.2 \\
-Random split & Original photo & 97.3 & 95.6 & 96.4 & 96.9 & 98.9 & 98.9 & 98.7 & 98.5 \\
+Normal: original photo & 92.5 & 90.6 & 90.4 & 91.7 & 94.3 & 94.7 & 95.1 & 94.8 \\
+Normal: same-species bg. & 88.4 & 81.8 & 84.3 & 86.9 & 92.5 & 91.9 & 93.4 & 93.3 \\
+Normal: other-species bg. & 67.6 & 46.4 & 65.9 & 58.5 & 61.5 & 50.6 & 67.1 & 68.4 \\
+Random bg.: original photo & 92.4 & 89.9 & 88.8 & 90.4 & 94.0 & 92.6 & 94.2 & 94.2 \\
+Random bg.: other-species bg. & 89.5 & 83.1 & 84.7 & 85.1 & 91.7 & 90.3 & 91.4 & 91.2 \\
+Random split: original photo & 97.3 & 95.6 & 96.4 & 96.9 & 98.9 & 98.9 & 98.7 & 98.5 \\
 \midrule
-Random split $-$ grouped & & 4.7 & 5.1 & 6.0 & 5.2 & 4.5 & 4.1 & 3.6 & 3.7 \\
-\quad 95\% CI & & \footnotesize[2.5, 7.4] & \footnotesize[3.1, 7.3] & \footnotesize[3.6, 8.8] & \footnotesize[3.1, 7.6] & \footnotesize[2.4, 7.0] & \footnotesize[1.9, 7.0] & \footnotesize[1.7, 6.0] & \footnotesize[1.7, 6.0] \\
-Same $-$ other bg. & & 20.8 & 35.4 & 18.4 & 28.4 & 31.0 & 41.2 & 26.4 & 24.9 \\
-\quad 95\% CI & & \footnotesize[18.2, 23.4] & \footnotesize[32.4, 38.3] & \footnotesize[16.1, 21.0] & \footnotesize[25.2, 31.4] & \footnotesize[27.5, 34.6] & \footnotesize[37.2, 45.1] & \footnotesize[23.2, 29.5] & \footnotesize[21.7, 27.9] \\
-Names bg. species & Normal training & 12.4 & 22.0 & 10.8 & 16.9 & 23.9 & 32.1 & 18.6 & 16.6 \\
- & Random bg. training & 1.9 & 3.1 & 2.3 & 2.6 & 1.6 & 1.4 & 1.5 & 1.6 \\
+Random split $-$ grouped & 4.7 & 5.1 & 6.0 & 5.2 & 4.5 & 4.1 & 3.6 & 3.7 \\
+\quad 95\% CI & \footnotesize[2.5, 7.4] & \footnotesize[3.1, 7.3] & \footnotesize[3.6, 8.8] & \footnotesize[3.1, 7.6] & \footnotesize[2.4, 7.0] & \footnotesize[1.9, 7.0] & \footnotesize[1.7, 6.0] & \footnotesize[1.7, 6.0] \\
+Same $-$ other bg. & 20.8 & 35.4 & 18.4 & 28.4 & 31.0 & 41.2 & 26.4 & 24.9 \\
+\quad 95\% CI & \footnotesize[18.2, 23.4] & \footnotesize[32.4, 38.3] & \footnotesize[16.1, 21.0] & \footnotesize[25.2, 31.4] & \footnotesize[27.5, 34.6] & \footnotesize[37.2, 45.1] & \footnotesize[23.2, 29.5] & \footnotesize[21.7, 27.9] \\
+Names bg. species, normal & 12.4 & 22.0 & 10.8 & 16.9 & 23.9 & 32.1 & 18.6 & 16.6 \\
+Names bg. species, random bg. & 1.9 & 3.1 & 2.3 & 2.6 & 1.6 & 1.4 & 1.5 & 1.6 \\
 \midrule
-Parameters (M) & & 7.0 & 4.0 & 21.8 & 2.2 & 27.8 & 21.6 & 84.4 & 432.1 \\
-Seconds per run & & 106 & 53 & 68 & 39 & 123 & 101 & 490 & 1006 \\
+Parameters (M) & 7.0 & 4.0 & 21.8 & 2.2 & 27.8 & 21.6 & 84.4 & 432.1 \\
+Seconds per run & 106 & 53 & 68 & 39 & 123 & 101 & 490 & 1006 \\
 \bottomrule
 \end{tabular}
 \end{table*}
