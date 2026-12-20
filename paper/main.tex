@@ -30,12 +30,11 @@ group photos of the same scene and evaluate with grouped five-fold cross-validat
 from AlexNet to the self-supervised DINOv3 vision transformer, reach 88--95\%, but a random split inflates every one of
 them by 4.1--7.4 points. With frozen features the inflation holds in each of ten assignments of groups to folds and on BarkNet, where the tree behind each photo is known (4.1--5.6 points).
 Pasting each stem onto the background of another species lowers a five-network vote's accuracy by 24 points relative to a same-species background, and the
-networks then name the background's species in 11--32\% of cases, most often DINOv3, the most accurate single network;
-training with random backgrounds recovers 22 of those points at a cost of 0.7 points on normal photos. Finally, we place a six-qubit variational circuit between a ResNet18 and its output layer and compare it with
+networks then name the background's species in 11--32\% of cases, most often DINOv3, one of the two most accurate single networks;
+training with random backgrounds recovers 22 of those points with no detectable cost for the vote (2.2 points for DINOv3). Finally, we place a six-qubit variational circuit between a ResNet18 and its output layer and compare it with
 classical layers of the same size under identical training. On frozen features the best circuit is 2.8 points below its classical twin
-(95\% CI $-5.3$ to $-0.4$) and is not better with less data; on features from a fine-tuned ResNet18 it matches the
-twin ($-0.1$ points, $-1.6$ to 1.4) but does not exceed it, and in both settings no middle layer at all is best. The
-shallow circuit is robust to simulated depolarizing noise. We release code,
+(95\% CI $-5.3$ to $-0.4$) and was not better in low-data runs; on features from a fine-tuned ResNet18 it matches the
+twin ($-0.1$ points, $-1.6$ to 1.4) but does not exceed it, and in both settings no middle layer at all is best. The shallow $R_Y$ circuit is robust to simulated depolarizing noise. We release code,
 splits and predictions so that future work on BambooBD can be compared on the same footing.
 \end{abstract}
 
@@ -51,25 +50,23 @@ an ensemble of five ImageNet CNNs~\cite{sawarkar2024}.
 
 Two properties of such collections make high accuracies hard to interpret. First, photos are taken in sequences, so
 several consecutive photos often show the same stem; a random split then places near-copies of a test photo in the
-training set, a form of leakage~\cite{kapoor2023}. Second, each species grows in its own part of the site, so the
-background can identify the species without the plant being recognised at all, a shortcut~\cite{geirhos2020,xiao2021}.
+training set, a form of leakage~\cite{kapoor2023}. Second, photos of one species share a site and its surroundings, so the background may identify the species without the plant being recognised at all, a shortcut~\cite{geirhos2020,xiao2021}.
 
 At the same time, hybrid quantum--classical models, in which a small variational circuit is trained on features from a
 pretrained network~\cite{mari2020}, are increasingly applied to image tasks. Claims of benefit need a classical
 comparison of the same size and training procedure~\cite{bowles2024}. Such claims are also exposed to the two
 problems above: a benefit measured on a random split, or through a background shortcut, would describe the dataset
 rather than the model. We therefore evaluate classical and hybrid models with the same leak-aware protocol. This paper
-makes three contributions:
+makes three contributions (Fig.~\ref{fig:method}):
 \begin{enumerate}
 \item A leak-aware protocol for BambooBD (duplicate removal, grouped folds) and a measurement of how much a random split
 inflates accuracy, for frozen and eleven fully fine-tuned networks, with a frozen-feature replication on
 BarkNet~\cite{carpentier2018}, where tree identities are known.
 \item A background test that pastes segmented stems onto same- and other-species backgrounds, showing that fine-tuned
 networks rely substantially on the background, and that random-background training largely removes the reliance.
-\item A controlled comparison, under that protocol, of two six-qubit circuits against classical layers with equal or more parameters, with
+\item A controlled comparison, under that protocol, of two six-qubit circuits against classical layers with equal, more or no parameters, with
 low-data runs, a circuit-size sweep and noisy simulation in Qiskit Aer.
 \end{enumerate}
-Fig.~\ref{fig:method} gives an overview of the study.
 
 \begin{figure*}[t]
 \centering
@@ -108,7 +105,7 @@ every file as JPEG at the same quality so that the 105 PNG files are not identif
 \textit{Duplicates and groups.} Byte-identical files are removed (39 photos, all within one species), leaving 1,921 photos (137 to 260 per
 species). To approximate ``same stem'', photos of a species and file type are grouped in runs of 20 consecutive photo
 numbers, and groups are merged when a 256-bit difference hash marks two photos as near-duplicates (at most 30 bits
-apart). This yields 97 groups. All experiments use five folds, stratified by species, with every group in a single fold.
+apart). This merges 111 runs into 97 groups. All experiments use five folds, stratified by species, with every group in a single fold.
 The groups, not the photos, are the independent units: each species has 8--13 groups, so a test fold holds one to
 three groups of each species.
 Because the grouping is inferred, we also report runs of 10 and 40 and verify the effect on BarkNet, both with frozen features.
@@ -117,13 +114,12 @@ Because the grouping is inferred, we also report runs of 10 and 40 and verify th
 for nine species (2,848 photos, 361 trees) and compare a random split with a split by tree.
 
 \textit{Statistics.} Differences between two set-ups are paired per photo; 95\% intervals come from 10,000 bootstrap
-resamples of whole photo groups; they are not corrected for multiple comparisons. All training uses only training
+resamples of whole photo groups; they are not corrected for multiple comparisons and omit seed-to-seed variation (SD at most 1.0 points). All training uses only training
 folds; augmentation is applied after splitting.
 
 \section{Methods}
 \subsection{Classical networks}
-\textit{Frozen features.} Each of the five ImageNet networks is used as a fixed feature extractor followed by
-logistic regression, and the five networks vote (ties go to the higher mean probability).
+\textit{Frozen features.} Each of the five ImageNet networks is used as a fixed feature extractor followed by standardised logistic regression ($C=0.01$, fixed), and the five networks vote (ties go to the higher mean probability).
 
 \textit{Full fine-tuning.} Every layer is trained for 15 epochs with AdamW~\cite{loshchilov2019} (learning rate
 $10^{-4}$ for the body and $10^{-3}$ for the new output layer, weight decay 0.05), a one-cycle schedule, batch size 32,
@@ -162,8 +158,7 @@ species, stem on a background of another species.}
 \includegraphics[width=\columnwidth]{fig_hybrid.pdf}
 \caption{(a) The hybrid model; only the middle layer changes between models, and $s$ scales the six inputs to angles.
 (b) The $R_Y$ circuit: angle encoding, then RealAmplitudes with two repetitions and a reverse-linear CX chain (18
-trainable angles, 10 CX gates, depth 11), read out as $\langle Z_i\rangle$ on each qubit. The ZZ circuit replaces the
-encoding by a fully entangling ZZ feature map (40 CX gates in total).}
+trainable angles, 10 CX gates, depth 11), read out as $\langle Z_i\rangle$ on each qubit.}
 \label{fig:hybrid}
 \end{figure}
 All models share the structure of Fig.~\ref{fig:hybrid}(a), a ResNet18, a linear layer with $\tanh$ from 512 to six
@@ -207,20 +202,17 @@ intervals.
 
 \subsection{Random splits inflate accuracy}
 With frozen ResNet18 features, a random split scores 6.7 points above runs of 20. Full fine-tuning does not remove the gap: for each of the eleven networks a random split scores
-4.1 to 7.4 points higher, and every 95\% interval excludes zero (Tables~\ref{tab:ft} and~\ref{tab:more}). Newer
-networks are more accurate on grouped folds (DINOv3 94.7\%, ConvNeXt-Tiny 94.3\%) but are inflated by a similar amount. On BarkNet, where groups are
+4.1 to 7.4 points higher, and every 95\% interval excludes zero (Tables~\ref{tab:ft} and~\ref{tab:more}). The two most recent networks are the most accurate on grouped folds (DINOv3 94.7\%, ConvNeXt-Tiny 94.3\%) and are inflated by a similar amount, perhaps compressed by a ceiling. On BarkNet, where groups are
 known rather than inferred, a random split with frozen features is 4.1--5.6 points higher for all five networks
 (ResNet18: 87.6 vs.\ 83.5\%, 2.9 to 5.4) and 4.6 points (3.4 to 5.9) for the vote. The method of~\cite{sawarkar2024} (frozen networks, a retrained last layer with their reported
-settings, and voting; their optimiser is not stated, so we assume SGD with momentum 0.9) reaches 88.5\% on a random
+settings, and voting; their optimiser is not stated, so we assume SGD with momentum 0.9; their schedule cuts the learning rate 100-fold every three epochs) reaches 88.5\% on a random
 split but 81.8\% on grouped folds.
 
 \textit{Robustness of the split.} Accuracy falls steadily as groups grow: with frozen ResNet18 features from 90.6\%
 on a random split to 85.7, 83.9 and 80.5\% for runs of 10, 20 and 40, and for the vote of five from 94.7\% to 88.2\%
 (runs of 20) and 84.8\% (runs of 40). Over ten random assignments of groups to folds, runs of 20 give 83.6 $\pm$
-0.6\% (82.5--84.5) for ResNet18 and 87.0 $\pm$ 0.8\% (86.0--88.4) for the vote, and in every assignment the random split
-is 6.1--8.0 points higher for both, so the result does not hinge on one set of folds. Our runs-of-20 folds sit near the
-top of that range, and our runs-of-40 folds are favourable (the vote averages 81.4 $\pm$ 1.7\% over the ten
-assignments). The grouping does not reach a point where the test stops getting harder. The cosine similarity of each test photo to its nearest training photo of the same species falls from 0.895
+0.6\% (82.5--84.5) for ResNet18 and 87.0 $\pm$ 0.8\% (86.0--88.4) for the vote, and in every assignment the random split is 6.1--8.0 points higher for both (computed separately), so the result does not hinge on one set of folds. Our runs-of-20 folds lie within that range, and our runs-of-40 folds are favourable (the vote averages 81.4 $\pm$ 1.7\% over the ten
+assignments). The grouping does not reach a point where the test stops getting harder. The cosine similarity (frozen ResNet18 features) of each test photo to its nearest training photo of the same species falls from 0.895
 (random) to 0.880, 0.875 and 0.870 for runs of 10, 20 and 40, and 1-nearest-neighbour accuracy from 88.8\% to 82.8,
 78.2 and 73.9\%. The largest step is the first: 43\% of test photos have a training photo with similarity above 0.9
 under a random split, against 26\% with runs of 10. Larger runs keep removing similar photos, which may be residual
@@ -312,20 +304,18 @@ q\_ry $-$ c\_twin & & $-2.8$ & $-0.1$ \\
 
 
 \subsection{Networks rely on the background context}
-With frozen ResNet18 features, models trained and tested on one view reach 72.4\% on the background alone, 78.4\% on
+With frozen ResNet18 features, models trained and tested on one view reach 71.5\% on the background alone (stem area inpainted), 78.4\% on
 the stem alone and 84.4\% on the full photo, but a model trained on full photos falls to 60.0\% on the stem alone
 (72.9\% after random-background training); fine-tuned networks were not tested on isolated stems. After full
 fine-tuning, moving the stem onto an other-species background lowers the vote of five from 91.4\% to 67.6\%, and the
-networks name the background's species for 14--22\% of photos. Random-background training recovers 21.8 points (18.8
-to 24.8) at a cost of $-0.7$ ($-1.6$ to 0.1) on original photos. Pasting itself costs 2.5 points (93.9\% vs.\ 91.4\%),
-which the same- versus other-species comparison cancels. Because bamboo grows in clumps, the background often shows
-culms of the same species, so part of this reliance is genuine plant evidence: the test measures robustness when stem
+networks name the background's species for 14--22\% of photos (vote 15.4\%; errors spread evenly over the eight wrong species would give 4\%). Random-background training recovers 21.8 points (18.8 to 24.8) with no detectable change on original photos ($-0.7$; $-1.6$ to 0.1); a 2.6-point gap to same-species backgrounds remains, and part of the gain may be familiarity with pasted images. Pasting itself costs 2.5 points (93.9\% vs.\ 91.4\%),
+which the same- versus other-species comparison cancels. About half of same-species donors come from the test photo's own group; with donors from other groups only, same-species accuracy changes by at most 3.6 points, so the gap is not a near-copy effect. Because bamboo grows in clumps, the background often shows
+culms of the same species, so part of this reliance may be genuine plant evidence: the test measures robustness when stem
 and context disagree, not a purely spurious cue.
 
-The six further networks show the same pattern (Table~\ref{tab:more}). DINOv3, the most accurate, relies on the
-background most: it falls from 91.9\% to 50.6\% (41.2 points, 37.2 to 45.1) and names the background's species for
+The six further networks show the same pattern (Table~\ref{tab:more}). DINOv3, a ViT with different pretraining and one of the two most accurate, shows the largest drop: it falls from 91.9\% to 50.6\% (41.2 points, 37.2 to 45.1) and names the background's species for
 32\% of photos; random-background training brings it to 90.3\% and 1.4\% at a cost of 2.2 points (1.0 to 3.4) on
-original photos. Balanced accuracy and macro-F1 are within 0.1 points of accuracy. DINOv3 is weakest on Bhudum and
+original photos. Balanced accuracy and macro-F1 are within 0.3 points of accuracy for all eleven networks. DINOv3 is weakest on Bhudum and
 Mirtinga (86 and 89\% recall); its most frequent errors are Bhudum as Kanta (9.7\% of Bhudum photos) and Hedge as
 Mirtinga (4.1\%).
 
@@ -340,23 +330,20 @@ are within two points in every condition.
 \textit{Fine-tuned features.} On features of the 15 fine-tuned ResNet18 networks (89.1\% with their own output
 layers), every middle layer gains 11--40 points, and the $R_Y$ circuit matches its twin ($-0.1$; $-1.6$ to 1.4), the
 dense layer ($-0.9$; $-2.3$ to 0.6) and no middle layer ($-1.1$; $-2.6$ to 0.7); the ZZ circuit stays 15.3 points
-below the twin ($-18.6$ to $-12.0$). The frozen-feature deficit is thus a property of hard-to-separate inputs rather
-than of the circuit. In both settings no middle layer is most accurate, so the bottleneck, not the middle layer,
-limits accuracy, and a circuit could only show a benefit as a gain over none.
+below the twin ($-18.6$ to $-12.0$). The frozen-feature deficit therefore depends on the features; with an untuned learning rate we cannot separate representational from optimisation causes. The interval supports equivalence with the twin within about 1.6 points. In both settings no middle layer is most accurate, so the bottleneck, not the middle layer,
+limits accuracy (by about 4 points against the networks' own output layers, 89.1 vs.\ 85.0\%), and a circuit could only show a benefit as a gain over none.
 
 \textit{Noise.} Under CX depolarizing noise up to $p_2=0.05$ (1,024 shots; no readout or decoherence errors), the
-$R_Y$ circuits on frozen features (10 CX gates) stay at 70--71\%, while the ZZ circuits (40 CX) fall from 30.3\% to
+$R_Y$ circuits on frozen features (10 CX gates; one seed, 70.2\% without noise) stay at 70--71\%, while the ZZ circuits (40 CX) fall from 30.3\% to
 24.4\%. Circuits on fine-tuned features were not simulated with noise.
 
 \section{Discussion and Limitations}
 Because the comparison holds the networks, training recipe and seeds fixed and changes only which photos are held
-out, the gap between random and grouped splits cannot be explained by better or worse training: it measures how much
-easier the test becomes when near-copies of test photos are in the training set. For all eleven networks a random split
+out, the gap between random and grouped splits cannot be explained by better or worse training: it measures how much easier the test becomes when photos from the same groups, near-copies included, are in the training set. For all eleven networks a random split
 adds roughly four to seven points even after full fine-tuning, and part of the remaining accuracy draws on the surrounding clump
-rather than the stem itself. A stronger, self-supervised backbone removed neither effect: DINOv3 was the most
+rather than the stem itself. A stronger backbone removed neither effect: DINOv3 was the most
 accurate network and relied on the background most. Our grouped accuracies are not an upper bound; stronger models or training may well exceed
-them. They are, however, the comparable reference, and future results on BambooBD should state the split used. Grouped
-folds and random-background training are cheap and should be the default. The quantum layer did not outperform its classical twin in any
+them. They are, however, the comparable reference, and future results on BambooBD should state the split used. Grouped folds should be the default, and results after random-background training should be reported alongside normal training. The quantum layer did not outperform its classical twin in any
 setting we tested; it fell behind on frozen features and matched it on fine-tuned ones. Because no middle layer improved
 on having none, the comparison shows that the circuit is not worse than classical layers of its size on good features,
 but it cannot show what a circuit would add to a model that needs its middle layer. We read this as a null result
@@ -367,12 +354,12 @@ inferred from file numbers and image hashes, and accuracy keeps falling as group
 lower bound either, although BarkNet shows a similar effect with known groups; group size and fold assignment were
 varied, and BarkNet tested, with frozen features only; isolated or cut culms and other sites
 were not tested, so accuracy outside a grove like the training site is unknown; stem masks come from a depth model and
-were checked visually only; training recipes were shared rather than tuned per network; circuits were simulated, not
+were checked visually only; training recipes were shared rather than tuned per network, including the learning rate of the circuits; same-species donors were not restricted to other groups; noise was simulated for one seed; circuits were simulated, not
 run on quantum hardware; and only one architecture of hybrid model was studied.
 
 \section{Conclusion}
-On BambooBD, fine-tuned networks reach 94--95\% with a grouped, leak-aware protocol, several points below what a random
-split suggests, and they partly rely on backgrounds. A six-qubit variational layer is robust to simulated noise and,
+On BambooBD, fine-tuned networks reach 88--95\% with a grouped, leak-aware protocol, several points below what a random
+split suggests, and they partly rely on backgrounds. A six-qubit $R_Y$ circuit is robust to simulated noise and,
 on fine-tuned features, matches but does not outperform classical layers of the same size. Code, splits, masks and predictions are available at
 \url{https://github.com/ihfaz297/bamboo-qpain}.
 
