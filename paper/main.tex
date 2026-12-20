@@ -210,7 +210,8 @@ under a random split, against 26\% with runs of 10. Larger runs keep removing si
 near-copies or neighbouring stems of the same clump, so runs of 20 are a moderate rather than a conservative protocol.
 
 \begin{table}[t]
-\caption{Effect of the split. Accuracy (\%) of logistic regression on frozen ImageNet features.}
+\caption{Effect of the split. Accuracy (\%) of logistic regression on frozen ImageNet features. Runs of 10 were
+evaluated for ResNet18 only.}
 \label{tab:split}
 \centering
 \begin{tabular}{lcc}
@@ -306,8 +307,10 @@ Names bg. species & Normal training & 12.4 & 22.0 & 10.8 & 16.9 & 23.9 & 32.1 & 
 
 
 \subsection{Networks rely on the background context}
-With frozen ResNet18 features, the background alone (stem greyed out) is classified with 72.4\% accuracy, against
-84.4\% for the full photo and 78.4\% for the stem alone. After full fine-tuning, moving a stem onto a background of
+With frozen ResNet18 features, models trained and tested on a single view reach 72.4\% on the background alone
+(stem greyed out), 78.4\% on the stem alone and 84.4\% on the full photo. A model trained on full photos, however,
+falls to 60.0\% when the background is greyed out (72.9\% after random-background training), so recognising an
+isolated stem has to be trained for; the fine-tuned networks were not tested on isolated stems. After full fine-tuning, moving a stem onto a background of
 another species lowers the vote from 91.4\% (same-species background) to 67.6\%, and the networks name the background's
 species for 14--22\% of photos. Training with random backgrounds raises accuracy on other-species backgrounds by
 21.8 points (18.8 to 24.8) for the vote while changing accuracy on original photos by only $-0.7$ (\,$-1.6$ to 0.1).
@@ -367,7 +370,8 @@ rather than evidence against quantum models in general, consistent with~\cite{bo
 
 Limitations: all BambooBD photos come from one site, so no experiment tests a new location; the grouping of photos is
 inferred from file numbers and image hashes, and accuracy keeps falling as groups grow, so the grouped numbers are not a
-lower bound either, although BarkNet shows a similar effect with known groups; stem masks come from a depth model and
+lower bound either, although BarkNet shows a similar effect with known groups; isolated or cut culms and other sites
+were not tested, so accuracy outside a grove like the training site is unknown; stem masks come from a depth model and
 were checked visually only; training recipes were shared rather than tuned per network; circuits were simulated, not
 run on quantum hardware; and only one architecture of hybrid model was studied.
 
